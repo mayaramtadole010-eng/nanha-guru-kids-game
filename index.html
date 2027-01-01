@@ -1605,13 +1605,44 @@
       });
     }
 
+    let pendingAutoClip = null;
+    function hideAudioUnlockBanner() {
+      const b = document.getElementById('audioUnlockBanner');
+      if (b) b.remove();
+    }
+    function showAudioUnlockBanner() {
+      if (document.getElementById('audioUnlockBanner')) return;
+      const b = document.createElement('button');
+      b.id = 'audioUnlockBanner';
+      b.type = 'button';
+      b.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-full bg-amber-400 text-amber-950 border-2 border-amber-600 shadow-xl font-extrabold text-xs sm:text-sm animate-bounce flex items-center gap-2';
+      b.textContent = state.lang === 'hi' ? '🔊 आवाज़ सुनने के लिए स्क्रीन पर कहीं भी टैप करें' : '🔊 Tap anywhere to hear Nanha Guru';
+      document.body.appendChild(b);
+    }
+    function handleFirstAudioUnlock() {
+      if (!pendingAutoClip) return;
+      const clip = pendingAutoClip;
+      pendingAutoClip = null;
+      hideAudioUnlockBanner();
+      playClipDataUrl(clip);
+    }
+    ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+      document.addEventListener(ev, handleFirstAudioUnlock, { capture: true, passive: true });
+    });
+
     async function playClipDataUrl(dataUrl) {
+      pendingAutoClip = null;
+      hideAudioUnlockBanner();
       stopSpeech();
       return new Promise(resolve => {
         try {
           const audio = new Audio(dataUrl);
           activeAudioEl = audio;
-          audio.onplay = () => setSpeakingUI(true);
+          audio.onplay = () => {
+            pendingAutoClip = null;
+            hideAudioUnlockBanner();
+            setSpeakingUI(true);
+          };
           audio.onended = () => {
             if (activeAudioEl === audio) { activeAudioEl = null; setSpeakingUI(false); }
             resolve(true);
@@ -1620,8 +1651,12 @@
             if (activeAudioEl === audio) { activeAudioEl = null; setSpeakingUI(false); }
             resolve(false);
           };
-          audio.play().catch(() => {
+          audio.play().catch(err => {
             if (activeAudioEl === audio) { activeAudioEl = null; setSpeakingUI(false); }
+            if (err && (err.name === 'NotAllowedError' || String(err).includes('NotAllowed'))) {
+              pendingAutoClip = dataUrl;
+              showAudioUnlockBanner();
+            }
             resolve(false);
           });
         } catch (_) {
@@ -1995,13 +2030,13 @@
       }
     }
 
-    function switchTab(tab) {
-      stopSpeech();
+    function switchTab(tab, opts = {}) {
+      if (!opts.keepSpeech) stopSpeech();
       playTone('tap');
       currentTab = tab;
       document.getElementById('feedbackBar').classList.add('hidden');
       updateTabStyles();
-      if (tab === 'home') renderHome();
+      if (tab === 'home') renderHome(opts.autoSpeak !== false);
       else if (tab === 'math') { if (!mathProblem) generateMath(); renderMath(true); }
       else if (tab === 'science') renderScience(true);
       else if (tab === 'story') renderStory(true);
@@ -2014,7 +2049,7 @@
     }
 
     // ---------- HOME VIEW ----------
-    function renderHome() {
+    function renderHome(autoSpeak = false) {
       const main = document.getElementById('mainView');
       const cards = [
         { go: 'math', icon: '🔢', title: t('cardMathTitle'), desc: t('cardMathDesc'), cardBg: 'bg-gradient-to-br from-amber-300 via-amber-400 to-orange-400 border-amber-600 text-amber-950', iconBg: 'bg-white/85', descCls: 'text-amber-950/80' },
@@ -2109,6 +2144,9 @@
       main.querySelectorAll('.home-card').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.go));
       });
+      if (autoSpeak && state.autoRead && state.onboarded) {
+        speakText(t('welcomeTitle'), { clipKey: 'welcome', mood: 'master_welcome' });
+      }
     }
 
     // ---------- MATH MODULE ----------
@@ -4255,7 +4293,7 @@
             document.getElementById('appShell').classList.remove('hidden');
             timerPaused = false;
             applyStaticI18n();
-            switchTab('home');
+            switchTab('home', { keepSpeech: true, autoSpeak: false });
           } else {
             b.classList.add('anim-wiggle', 'border-rose-500');
             setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-500'), 450);
@@ -4277,9 +4315,11 @@
     });
 
     // ---------- Init ----------
+    state.sound = true;
+    state.autoRead = true;
     applyStaticI18n();
     updateTimerUI();
-    renderHome();
+    renderHome(state.onboarded);
     loadAllRealClips();
     if (!state.onboarded) {
       openOnboarding();
