@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nanha-guru-v2';
+const CACHE_NAME = 'nanha-guru-v3';
 const AUDIO_FILES = [
   'master_welcome', 'master_question', 'master_win', 'master_retry', 'master_hattrick', 'master_goal', 'master_sleep',
   'ob_q_age', 'ob_q_fav', 'ob_q_puzzle',
@@ -50,6 +50,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url;
+  if (url.includes('abacus.jasoncameron.dev')) return;
 
   // Navigation / HTML: Network-first with offline cache fallback
   if (event.request.mode === 'navigate' || url.endsWith('/index.html') || url.endsWith('/nanha-guru-kids-game/')) {

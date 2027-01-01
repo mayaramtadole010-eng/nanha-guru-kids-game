@@ -383,6 +383,36 @@
           </button>
         </div>
 
+        <!-- Live Anonymous Visitor & Play Counter -->
+        <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-300 space-y-2.5 text-xs text-sky-950">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-extrabold flex items-center gap-1.5">
+              <span>📊</span>
+              <span id="liveStatsTitle">लाइव ऐप गिनती (कितने लोग खेल रहे हैं)</span>
+            </div>
+            <button id="refreshLiveStatsBtn" type="button" class="tap-btn px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold text-[11px]">
+              🔄 ताज़ा करें
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-xl p-2 border border-sky-200">
+              <div id="liveUniquePlayers" class="text-base font-extrabold tabular-nums text-sky-700">--</div>
+              <div class="text-[10px] font-bold text-sky-800">कुल खिलाड़ी</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-sky-200">
+              <div id="liveTodayPlayers" class="text-base font-extrabold tabular-nums text-emerald-700">--</div>
+              <div class="text-[10px] font-bold text-emerald-800">आज के खिलाड़ी</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-sky-200">
+              <div id="liveTotalOpens" class="text-base font-extrabold tabular-nums text-violet-700">--</div>
+              <div class="text-[10px] font-bold text-violet-800">कुल बार खुला</div>
+            </div>
+          </div>
+          <div id="liveGameStats" class="text-[11px] font-semibold text-sky-900 leading-relaxed">
+            डेटा लोड हो रहा है...
+          </div>
+        </div>
+
         <!-- Privacy & Security Guarantee -->
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-2 text-xs text-emerald-950">
           <div class="font-extrabold flex items-center gap-1.5">
@@ -2039,6 +2069,7 @@
       currentTab = tab;
       document.getElementById('feedbackBar').classList.add('hidden');
       updateTabStyles();
+      if (tab !== 'home' && tab !== 'stickers') trackGamePlay(tab);
       if (tab === 'home') renderHome(opts.autoSpeak !== false);
       else if (tab === 'math') { if (!mathProblem) generateMath(); renderMath(true); }
       else if (tab === 'science') renderScience(true);
@@ -3775,6 +3806,84 @@
       document.getElementById('parentModal').classList.remove('hidden');
     }
 
+    const STATS_NS = 'nanha-guru-kids-game';
+    async function hitLiveCounter(key) {
+      if (navigator.onLine === false) return null;
+      try {
+        const res = await fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NS}/${encodeURIComponent(key)}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (_) { return null; }
+    }
+    async function getLiveCounter(key) {
+      if (navigator.onLine === false) return null;
+      try {
+        const res = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NS}/${encodeURIComponent(key)}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (_) { return null; }
+    }
+    function trackAnonymousStats() {
+      try {
+        if (!sessionStorage.getItem('ng_visit_counted')) {
+          sessionStorage.setItem('ng_visit_counted', '1');
+          hitLiveCounter('total_visits');
+        }
+        const today = getTodayStr();
+        if (localStorage.getItem('ng_last_day_counted') !== today) {
+          localStorage.setItem('ng_last_day_counted', today);
+          hitLiveCounter('today_' + today);
+        }
+        if (!localStorage.getItem('ng_unique_player_counted')) {
+          localStorage.setItem('ng_unique_player_counted', '1');
+          hitLiveCounter('unique_players');
+        }
+      } catch (_) {}
+    }
+    function trackGamePlay(tab) {
+      try {
+        const k = 'ng_game_' + tab;
+        if (!sessionStorage.getItem(k)) {
+          sessionStorage.setItem(k, '1');
+          hitLiveCounter('play_' + tab);
+        }
+      } catch (_) {}
+    }
+    async function loadLiveStats() {
+      const uEl = document.getElementById('liveUniquePlayers');
+      const tEl = document.getElementById('liveTodayPlayers');
+      const oEl = document.getElementById('liveTotalOpens');
+      const gEl = document.getElementById('liveGameStats');
+      if (!uEl || !tEl || !oEl || !gEl) return;
+      if (navigator.onLine === false) {
+        gEl.textContent = state.lang === 'hi' ? 'ऑफ़लाइन — इंटरनेट जुड़ने पर लाइव गिनती दिखेगी।' : 'Offline — connect to internet for live counts.';
+        return;
+      }
+      gEl.textContent = state.lang === 'hi' ? 'ताज़ा गिनती लोड हो रही है...' : 'Loading live counts...';
+      const todayKey = 'today_' + getTodayStr();
+      const games = [
+        ['math', '🔢 गणित'], ['science', '🌱 विज्ञान'], ['story', '📖 कहानी'],
+        ['letters', '🔤 अक्षर'], ['shapes', '🎨 आकार'], ['memory', '🧠 मेमोरी'],
+        ['drawing', '✏️ चित्रकला'], ['animals', '🦁 जानवर']
+      ];
+      const [uRes, tRes, oRes, ...gRes] = await Promise.all([
+        getLiveCounter('unique_players'),
+        getLiveCounter(todayKey),
+        getLiveCounter('total_visits'),
+        ...games.map(([id]) => getLiveCounter('play_' + id))
+      ]);
+      uEl.textContent = uRes && typeof uRes.value === 'number' ? uRes.value : '0';
+      tEl.textContent = tRes && typeof tRes.value === 'number' ? tRes.value : '0';
+      oEl.textContent = oRes && typeof oRes.value === 'number' ? oRes.value : '0';
+      const summary = games.map(([_, lbl], i) => {
+        const v = gRes[i] && typeof gRes[i].value === 'number' ? gRes[i].value : 0;
+        return `${lbl}: ${v}`;
+      }).join(' • ');
+      gEl.textContent = summary + (state.lang === 'hi' ? ' (सिर्फ़ गुमनाम गिनती, कोई निजी डेटा नहीं)' : ' (Anonymous counts only)');
+    }
+    const refreshLiveBtn = document.getElementById('refreshLiveStatsBtn');
+    if (refreshLiveBtn) refreshLiveBtn.addEventListener('click', () => { playTone('tap'); loadLiveStats(); });
+
     function refreshParentDash() {
       document.getElementById('statMath').textContent = state.mathSolved;
       document.getElementById('statScience').textContent = state.scienceDone;
@@ -3792,6 +3901,7 @@
       updateStudioBadge();
       loadVoices();
       updateAgeButtons();
+      loadLiveStats();
     }
 
     function updateAgeButtons() {
@@ -4324,6 +4434,7 @@
     updateTimerUI();
     renderHome(state.onboarded);
     loadAllRealClips();
+    trackAnonymousStats();
     if (!state.onboarded) {
       openOnboarding();
     }
