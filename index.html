@@ -1606,6 +1606,7 @@
     }
 
     let pendingAutoClip = null;
+    let audioUnlocked = false;
     function hideAudioUnlockBanner() {
       const b = document.getElementById('audioUnlockBanner');
       if (b) b.remove();
@@ -1640,6 +1641,7 @@
           const audio = new Audio(dataUrl);
           activeAudioEl = audio;
           audio.onplay = () => {
+            audioUnlocked = true;
             pendingAutoClip = null;
             hideAudioUnlockBanner();
             setSpeakingUI(true);
@@ -1654,7 +1656,7 @@
           };
           audio.play().catch(err => {
             if (activeAudioEl === audio) { activeAudioEl = null; setSpeakingUI(false); }
-            if (err && (err.name === 'NotAllowedError' || String(err).includes('NotAllowed'))) {
+            if (!audioUnlocked || (err && (err.name === 'NotAllowedError' || String(err).includes('NotAllowed')))) {
               pendingAutoClip = dataUrl;
               showAudioUnlockBanner();
             }
