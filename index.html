@@ -1469,13 +1469,21 @@
       const L = I18N[lang];
       const hi = lang === 'hi';
       const lines = [
-        { group: hi ? '🌟 6 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 6 Master Voices (Work Everywhere!)', id: 'master_welcome', title: hi ? '👋 स्वागत व शुरुआत' : '👋 Welcome & Start', text: L.testPhrase },
-        { group: hi ? '🌟 6 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 6 Master Voices (Work Everywhere!)', id: 'master_win', title: hi ? '🎉 शाबाशी (हर सही जवाब पर)' : '🎉 Win Cheer (Every Correct Answer)', text: L.mathGreat[0] },
-        { group: hi ? '🌟 6 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 6 Master Voices (Work Everywhere!)', id: 'master_retry', title: hi ? '😊 प्यार से दोबारा कोशिश (हर गलत जवाब पर)' : '😊 Gentle Retry (Every Wrong Answer)', text: L.mathRetry },
-        { group: hi ? '🌟 6 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 6 Master Voices (Work Everywhere!)', id: 'master_hattrick', title: hi ? '🔥 हैट्रिक (लगातार 3 सही पर)' : '🔥 Hat-trick (3 in a row)', text: L.hattrickMsg },
-        { group: hi ? '🌟 6 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 6 Master Voices (Work Everywhere!)', id: 'master_goal', title: hi ? '🏆 आज का लक्ष्य पूरा होने पर' : '🏆 Daily Goal Complete', text: L.dailyGoalDone },
-        { group: hi ? '🌟 6 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 6 Master Voices (Work Everywhere!)', id: 'master_sleep', title: hi ? '🌙 ब्रेक / आराम का समय' : '🌙 Break / Sleep Time', text: L.sleepMsg },
+        { group: hi ? '🌟 7 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 7 Master Voices (Work Everywhere!)', id: 'master_welcome', title: hi ? '👋 स्वागत व शुरुआत' : '👋 Welcome & Start', text: L.testPhrase },
+        { group: hi ? '🌟 7 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 7 Master Voices (Work Everywhere!)', id: 'master_question', title: hi ? '❓ सवाल पूछना (हर खेल में सवाल आने पर)' : '❓ Question Prompt (Every Question)', text: hi ? 'ध्यान से देखो और सही जवाब चुनो!' : 'Look carefully and pick the right answer!' },
+        { group: hi ? '🌟 7 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 7 Master Voices (Work Everywhere!)', id: 'master_win', title: hi ? '🎉 शाबाशी (हर सही जवाब पर)' : '🎉 Win Cheer (Every Correct Answer)', text: L.mathGreat[0] },
+        { group: hi ? '🌟 7 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 7 Master Voices (Work Everywhere!)', id: 'master_retry', title: hi ? '😊 प्यार से दोबारा कोशिश (हर गलत जवाब पर)' : '😊 Gentle Retry (Every Wrong Answer)', text: L.mathRetry },
+        { group: hi ? '🌟 7 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 7 Master Voices (Work Everywhere!)', id: 'master_hattrick', title: hi ? '🔥 हैट्रिक (लगातार 3 सही पर)' : '🔥 Hat-trick (3 in a row)', text: L.hattrickMsg },
+        { group: hi ? '🌟 7 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 7 Master Voices (Work Everywhere!)', id: 'master_goal', title: hi ? '🏆 आज का लक्ष्य पूरा होने पर' : '🏆 Daily Goal Complete', text: L.dailyGoalDone },
+        { group: hi ? '🌟 7 मास्टर आवाज़ें (सब जगह चलेंगी!)' : '🌟 7 Master Voices (Work Everywhere!)', id: 'master_sleep', title: hi ? '🌙 ब्रेक / आराम का समय' : '🌙 Break / Sleep Time', text: L.sleepMsg },
 
+        { group: hi ? '🦉 शुरुआत (ऑनबोर्डिंग सवाल)' : '🦉 Onboarding Questions', id: 'ob_q_age', title: hi ? 'सवाल 1: उम्र पूछना' : 'Q1: Ask Age', text: L.obStep2Speech },
+        { group: hi ? '🦉 शुरुआत (ऑनबोर्डिंग सवाल)' : '🦉 Onboarding Questions', id: 'ob_q_fav', title: hi ? 'सवाल 2: पसंद पूछना' : 'Q2: Ask Favorite', text: L.obStep3aSpeech },
+        { group: hi ? '🦉 शुरुआत (ऑनबोर्डिंग सवाल)' : '🦉 Onboarding Questions', id: 'ob_q_puzzle', title: hi ? 'सवाल 3: छोटा मज़ेदार सवाल' : 'Q3: Fun Starter Puzzle', text: L.obStep3bSpeech },
+
+        { group: hi ? '🔢 गणित का जादू' : '🔢 Math Magic', id: 'math_q_count', title: hi ? 'सवाल: गिनती वाला' : 'Question: Counting', text: hi ? 'गिनकर बताओ, कुल कितने हैं?' : 'Count and tell, how many are there?' },
+        { group: hi ? '🔢 गणित का जादू' : '🔢 Math Magic', id: 'math_q_add', title: hi ? 'सवाल: जोड़ने वाला' : 'Question: Addition', text: hi ? 'दोनों को मिलाकर गिनो, कुल कितने हुए?' : 'Add both together, how many in total?' },
+        { group: hi ? '🔢 गणित का जादू' : '🔢 Math Magic', id: 'math_q_sub', title: hi ? 'सवाल: घटाने वाला' : 'Question: Subtraction', text: hi ? 'कम होने के बाद कितने बचे? सही जवाब चुनो!' : 'How many are left? Pick the right answer!' },
         { group: hi ? '🔢 गणित का जादू' : '🔢 Math Magic', id: 'math_win', title: hi ? 'सही जवाब (शाबाश!)' : 'Correct Answer', text: L.mathGreat[0] },
         { group: hi ? '🔢 गणित का जादू' : '🔢 Math Magic', id: 'math_retry', title: hi ? 'दोबारा कोशिश' : 'Gentle Retry', text: L.mathRetry },
         ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({
@@ -1511,11 +1519,21 @@
         });
       });
       lines.push({ group: hi ? '📖 कहानी: सामान्य' : '📖 Stories: General', id: 'story_done', title: hi ? 'कहानी पूरी!' : 'Story Complete!', text: L.storyComplete });
-      lines.push({ group: hi ? '🎮 नए गेम' : '🎮 New Games', id: 'letters_win', title: hi ? 'अक्षर सही पहचानने पर' : 'Letters Win', text: L.lettersWin });
-      lines.push({ group: hi ? '🎮 नए गेम' : '🎮 New Games', id: 'letters_retry', title: hi ? 'अक्षर दोबारा कोशिश' : 'Letters Retry', text: L.lettersRetry });
-      lines.push({ group: hi ? '🎮 नए गेम' : '🎮 New Games', id: 'shapes_win', title: hi ? 'रंग-आकार सही होने पर' : 'Shapes/Colors Win', text: L.shapesWin });
-      lines.push({ group: hi ? '🎮 नए गेम' : '🎮 New Games', id: 'shapes_retry', title: hi ? 'रंग-आकार दोबारा कोशिश' : 'Shapes/Colors Retry', text: L.shapesRetry });
-      lines.push({ group: hi ? '🎮 नए गेम' : '🎮 New Games', id: 'memory_win', title: hi ? 'मेमोरी गेम जीतने पर' : 'Memory Win', text: L.memoryWin });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'letters_learn_hint', title: hi ? 'अक्षर सीखो: निर्देश' : 'Letters Learn Hint', text: hi ? 'किसी भी अक्षर पर दबाओ और सुनो!' : 'Tap any letter to hear and learn!' });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'letters_q', title: hi ? 'अक्षर क्विज़: सवाल' : 'Letters Quiz Question', text: hi ? 'चित्र देखकर सही अक्षर ढूँढो!' : 'Look at the picture and find the right letter!' });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'letters_win', title: hi ? 'अक्षर सही पहचानने पर' : 'Letters Win', text: L.lettersWin });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'letters_retry', title: hi ? 'अक्षर दोबारा कोशिश' : 'Letters Retry', text: L.lettersRetry });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'shapes_q', title: hi ? 'आकार क्विज़: सवाल' : 'Shapes Quiz Question', text: hi ? 'सवाल देखकर सही आकार चुनो!' : 'Look at the question and pick the right shape!' });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'colors_q', title: hi ? 'रंग क्विज़: सवाल' : 'Colors Quiz Question', text: hi ? 'सवाल देखकर सही रंग चुनो!' : 'Look at the question and pick the right color!' });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'shapes_win', title: hi ? 'रंग-आकार सही होने पर' : 'Shapes/Colors Win', text: L.shapesWin });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'shapes_retry', title: hi ? 'रंग-आकार दोबारा कोशिश' : 'Shapes/Colors Retry', text: L.shapesRetry });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'memory_hint', title: hi ? 'मेमोरी गेम: निर्देश' : 'Memory Game Hint', text: L.memoryHint });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'memory_win', title: hi ? 'मेमोरी गेम जीतने पर' : 'Memory Win', text: L.memoryWin });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'draw_hint', title: hi ? 'चित्रकला: निर्देश' : 'Drawing Hint', text: hi ? 'अपनी पसंद का रंग चुनो और सुंदर चित्र बनाओ!' : 'Pick your favorite color and draw something fun!' });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'animals_hint', title: hi ? 'जानवर: निर्देश' : 'Animals Learn Hint', text: L.animalsTapHint });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'animals_q', title: hi ? 'जानवर क्विज़: सवाल' : 'Animals Quiz Question', text: hi ? 'आवाज़ सुनकर सही जानवर पहचानो!' : 'Listen to the sound and find the right animal!' });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'animals_win', title: hi ? 'जानवर सही पहचानने पर' : 'Animals Win', text: L.animalsWin });
+      lines.push({ group: hi ? '🎮 नए गेम: सवाल व निर्देश' : '🎮 New Games: Questions & Hints', id: 'animals_retry', title: hi ? 'जानवर दोबारा कोशिश' : 'Animals Retry', text: L.animalsRetry });
       return lines;
     }
 
@@ -1732,6 +1750,7 @@
       if (k === 'sleep') return 'master_sleep';
       if (k === 'hattrick') return 'master_hattrick';
       if (k === 'daily_goal') return 'master_goal';
+      if (k.endsWith('_q') || k.includes('_q_') || k.endsWith('_hint')) return 'master_question';
       if (k.endsWith('_win') || k.endsWith('_done') || k.includes('_good')) return 'master_win';
       if (k.endsWith('_retry') || k.endsWith('_wrong') || k.includes('_bad')) return 'master_retry';
       return null;
@@ -2197,7 +2216,8 @@
         renderMath(true);
       }));
 
-      document.getElementById('mathSpeakBtn').addEventListener('click', () => toggleSpeak(prompt));
+      const mathClipKey = mathMode === 'count' ? 'math_q_count' : mathMode === 'add' ? 'math_q_add' : 'math_q_sub';
+      document.getElementById('mathSpeakBtn').addEventListener('click', () => toggleSpeak(prompt, { clipKey: mathClipKey, mood: 'master_question' }));
 
       main.querySelectorAll('.ans-btn').forEach(b => b.addEventListener('click', () => {
         if (mathAnswered) return;
@@ -2232,7 +2252,7 @@
       });
 
       if (autoSpeak && state.autoRead && !mathAnswered) {
-        speakText(prompt);
+        speakText(prompt, { clipKey: mathClipKey, mood: 'master_question' });
       }
     }
 
@@ -2728,9 +2748,9 @@
           const item = pool[selectedLetterIdx];
           const p = state.lang === 'hi' ? `${item.char}, ${item.char} से ${item.word}` : `${item.char}, ${item.char} for ${item.word}`;
           renderLetters(false, false);
-          speakText(p, { force: true });
+          speakText(p, { force: true, clipKey: 'letters_learn_hint', mood: 'master_question' });
         }));
-        if (autoSpeak && state.autoRead) speakText(phrase);
+        if (autoSpeak && state.autoRead) speakText(phrase, { clipKey: 'letters_learn_hint', mood: 'master_question' });
         return;
       }
 
@@ -2774,7 +2794,7 @@
         </section>
       `;
 
-      document.getElementById('letterSpeakBtn').addEventListener('click', () => toggleSpeak(prompt));
+      document.getElementById('letterSpeakBtn').addEventListener('click', () => toggleSpeak(prompt, { clipKey: 'letters_q', mood: 'master_question' }));
       main.querySelectorAll('.lm-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
         lettersMode = b.dataset.lm;
@@ -2807,7 +2827,7 @@
         generateLetterQuiz();
         renderLetters(true);
       });
-      if (autoSpeak && state.autoRead && !letterQuizAnswered) speakText(prompt);
+      if (autoSpeak && state.autoRead && !letterQuizAnswered) speakText(prompt, { clipKey: 'letters_q', mood: 'master_question' });
     }
 
     // ---------- SHAPES & COLORS MODULE ----------
@@ -2899,7 +2919,8 @@
         </section>
       `;
 
-      document.getElementById('shapeSpeakBtn').addEventListener('click', () => toggleSpeak(prompt));
+      const shapeClipKey = shapesMode === 'shape' ? 'shapes_q' : 'colors_q';
+      document.getElementById('shapeSpeakBtn').addEventListener('click', () => toggleSpeak(prompt, { clipKey: shapeClipKey, mood: 'master_question' }));
       main.querySelectorAll('.sm-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
         shapesMode = b.dataset.sm;
@@ -2933,7 +2954,7 @@
         generateShapeQuiz();
         renderShapes(true);
       });
-      if (autoSpeak && state.autoRead && !shapeQuizAnswered) speakText(prompt);
+      if (autoSpeak && state.autoRead && !shapeQuizAnswered) speakText(prompt, { clipKey: shapeClipKey, mood: 'master_question' });
     }
 
     // ---------- MEMORY CARD GAME MODULE ----------
@@ -2963,9 +2984,14 @@
               <span class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] tabular-nums">${t('memoryMoves')}: ${memoryMoves}</span>
               <span class="px-3 py-1.5 rounded-xl bg-teal-500/15 border border-teal-500/40 tabular-nums">${t('memoryPairs')}: ${memoryMatched}/${totalPairs}</span>
             </div>
-            <button id="memNewBtn" class="tap-btn px-3.5 py-1.5 rounded-xl bg-teal-500 text-white text-xs sm:text-sm font-bold">
-              ↺ ${t('memoryNewGame')}
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="memSpeakBtn" class="speak-ui-btn tap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[var(--content)] border border-[var(--border)]">
+                ${t('speakBtn')}
+              </button>
+              <button id="memNewBtn" class="tap-btn px-3.5 py-1.5 rounded-xl bg-teal-500 text-white text-xs sm:text-sm font-bold">
+                ↺ ${t('memoryNewGame')}
+              </button>
+            </div>
           </div>
 
           <p class="text-sm font-semibold text-center text-[var(--muted-foreground)]">
@@ -2988,10 +3014,15 @@
         </section>
       `;
 
+      document.getElementById('memSpeakBtn').addEventListener('click', () => {
+        if (won) toggleSpeak(t('memoryWin'), { clipKey: 'memory_win' });
+        else toggleSpeak(t('memoryHint'), { clipKey: 'memory_hint', mood: 'master_question' });
+      });
+
       document.getElementById('memNewBtn').addEventListener('click', () => {
         playTone('tap');
         initMemoryGame();
-        renderMemory(false, true);
+        renderMemory(true, true);
       });
 
       main.querySelectorAll('.mem-card').forEach(btn => btn.addEventListener('click', () => {
@@ -3039,7 +3070,7 @@
       }));
 
       if (autoSpeak && state.autoRead && !won) {
-        speakText(t('memoryHint'));
+        speakText(t('memoryHint'), { clipKey: 'memory_hint', mood: 'master_question' });
       }
     }
 
@@ -3273,7 +3304,7 @@
       canvas.addEventListener('pointerup', stopPaint);
       canvas.addEventListener('pointercancel', stopPaint);
 
-      document.getElementById('drawSpeakBtn').addEventListener('click', () => toggleSpeak(hint));
+      document.getElementById('drawSpeakBtn').addEventListener('click', () => toggleSpeak(hint, { clipKey: 'draw_hint', mood: 'master_question' }));
       main.querySelectorAll('.dm-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
         drawMode = b.dataset.dm;
@@ -3352,7 +3383,7 @@
         drawHasInk = false;
       });
 
-      if (autoSpeak && state.autoRead) speakText(hint);
+      if (autoSpeak && state.autoRead) speakText(hint, { clipKey: 'draw_hint', mood: 'master_question' });
     }
 
     // ---------- ANIMALS & SOUNDS MODULE ----------
@@ -3505,7 +3536,7 @@
           renderAnimals(false, false);
           if (a) speakText(state.lang === 'hi' ? a.callHi : a.callEn, { force: true });
         }));
-        if (autoSpeak && state.autoRead) speakText(t('animalsTapHint'));
+        if (autoSpeak && state.autoRead) speakText(t('animalsTapHint'), { clipKey: 'animals_hint', mood: 'master_question' });
         return;
       }
 
@@ -3550,7 +3581,7 @@
 
       document.getElementById('animalSpeakBtn').addEventListener('click', () => {
         playAnimalSynth(q.target.id);
-        toggleSpeak(prompt);
+        toggleSpeak(prompt, { clipKey: 'animals_q', mood: 'master_question' });
       });
       main.querySelectorAll('.am-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
@@ -3587,7 +3618,7 @@
       });
       if (autoSpeak && state.autoRead && !animalQuizAnswered) {
         playAnimalSynth(q.target.id);
-        speakText(prompt);
+        speakText(prompt, { clipKey: 'animals_q', mood: 'master_question' });
       }
     }
 
@@ -4076,6 +4107,9 @@
               ${[0, 1, 2, 3].map(i => `<span class="h-3 rounded-full transition-all ${i === obStep ? 'w-9 bg-purple-600' : i < obStep ? 'w-3 bg-emerald-500' : 'w-3 bg-white/80 border border-slate-300'}"></span>`).join('')}
             </div>
             <div class="flex items-center gap-2">
+              <button id="obSpeakBtn" type="button" class="speak-ui-btn tap-btn px-3 py-1.5 rounded-xl bg-amber-400 text-amber-950 border-b-2 border-amber-600 text-xs font-extrabold shadow-sm">
+                ${t('speakBtn')}
+              </button>
               <button id="obVoiceBtn" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-white border-b-2 border-emerald-700 text-xs font-extrabold shadow-sm flex items-center gap-1">
                 <span>🎙️</span>
                 <span>${hi ? 'अपनी आवाज़' : 'Add Voice'}</span>
@@ -4102,6 +4136,12 @@
           </div>
         </div>
       `;
+
+      const obClipKey = obStep === 0 ? 'welcome' : obStep === 1 ? 'ob_q_age' : obStep === 2 ? 'ob_q_fav' : 'ob_q_puzzle';
+      const obMood = obStep === 0 ? 'master_welcome' : 'master_question';
+      document.getElementById('obSpeakBtn').addEventListener('click', () => {
+        toggleSpeak(speech, { clipKey: obClipKey, mood: obMood });
+      });
 
       document.getElementById('obVoiceBtn').addEventListener('click', () => {
         playTone('tap');
@@ -4187,7 +4227,7 @@
       }
 
       if (autoSpeak && state.autoRead) {
-        speakText(speech, { clipKey: obStep === 0 ? 'welcome' : undefined });
+        speakText(speech, { clipKey: obClipKey, mood: obMood });
       }
     }
 
