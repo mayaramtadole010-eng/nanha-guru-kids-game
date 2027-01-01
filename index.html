@@ -1624,9 +1624,10 @@
       const clip = pendingAutoClip;
       pendingAutoClip = null;
       hideAudioUnlockBanner();
+      try { ensureAudio(); } catch (_) {}
       playClipDataUrl(clip);
     }
-    ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+    ['click', 'touchend', 'keydown'].forEach(ev => {
       document.addEventListener(ev, handleFirstAudioUnlock, { capture: true, passive: true });
     });
 
