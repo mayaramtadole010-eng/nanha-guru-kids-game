@@ -1,9 +1,28 @@
-const CACHE_NAME = 'nanha-guru-v1';
+const CACHE_NAME = 'nanha-guru-v2';
+const AUDIO_FILES = [
+  'master_welcome', 'master_question', 'master_win', 'master_retry', 'master_hattrick', 'master_goal', 'master_sleep',
+  'ob_q_age', 'ob_q_fav', 'ob_q_puzzle',
+  'math_q_count', 'math_q_add', 'math_q_sub', 'math_win', 'math_retry',
+  'num_1', 'num_2', 'num_3', 'num_4', 'num_5', 'num_6', 'num_7', 'num_8', 'num_9', 'num_10',
+  'sci_hint', 'plant_0', 'plant_1', 'plant_2', 'plant_3', 'plant_done',
+  'rain_0', 'rain_1', 'rain_2', 'rain_3', 'rain_done', 'sci_wrong',
+  'story_morning_s0', 'story_morning_s0_good', 'story_morning_s0_bad', 'story_morning_s1', 'story_morning_s1_good', 'story_morning_s1_bad',
+  'story_water_s0', 'story_water_s0_good', 'story_water_s0_bad', 'story_water_s1', 'story_water_s1_good', 'story_water_s1_bad',
+  'story_sharing_s0', 'story_sharing_s0_good', 'story_sharing_s0_bad', 'story_sharing_s1', 'story_sharing_s1_good', 'story_sharing_s1_bad',
+  'story_truth_s0', 'story_truth_s0_good', 'story_truth_s0_bad', 'story_truth_s1', 'story_truth_s1_good', 'story_truth_s1_bad',
+  'story_earth_s0', 'story_earth_s0_good', 'story_earth_s0_bad', 'story_earth_s1', 'story_earth_s1_good', 'story_earth_s1_bad',
+  'story_done',
+  'letters_learn_hint', 'letters_q', 'letters_win', 'letters_retry',
+  'shapes_q', 'colors_q', 'shapes_win', 'shapes_retry',
+  'memory_hint', 'memory_win', 'draw_hint',
+  'animals_hint', 'animals_q', 'animals_win', 'animals_retry'
+];
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  ...AUDIO_FILES.map(id => `./audio/${id}.mp3`)
 ];
 const TAILWIND_CDN = 'https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js';
 

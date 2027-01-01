@@ -1537,9 +1537,32 @@
       return lines;
     }
 
+    const BUILTIN_AUDIO_IDS = new Set([
+      'master_welcome', 'master_question', 'master_win', 'master_retry', 'master_hattrick', 'master_goal', 'master_sleep',
+      'ob_q_age', 'ob_q_fav', 'ob_q_puzzle',
+      'math_q_count', 'math_q_add', 'math_q_sub', 'math_win', 'math_retry',
+      'num_1', 'num_2', 'num_3', 'num_4', 'num_5', 'num_6', 'num_7', 'num_8', 'num_9', 'num_10',
+      'sci_hint', 'plant_0', 'plant_1', 'plant_2', 'plant_3', 'plant_done',
+      'rain_0', 'rain_1', 'rain_2', 'rain_3', 'rain_done', 'sci_wrong',
+      'story_morning_s0', 'story_morning_s0_good', 'story_morning_s0_bad', 'story_morning_s1', 'story_morning_s1_good', 'story_morning_s1_bad',
+      'story_water_s0', 'story_water_s0_good', 'story_water_s0_bad', 'story_water_s1', 'story_water_s1_good', 'story_water_s1_bad',
+      'story_sharing_s0', 'story_sharing_s0_good', 'story_sharing_s0_bad', 'story_sharing_s1', 'story_sharing_s1_good', 'story_sharing_s1_bad',
+      'story_truth_s0', 'story_truth_s0_good', 'story_truth_s0_bad', 'story_truth_s1', 'story_truth_s1_good', 'story_truth_s1_bad',
+      'story_earth_s0', 'story_earth_s0_good', 'story_earth_s0_bad', 'story_earth_s1', 'story_earth_s1_good', 'story_earth_s1_bad',
+      'story_done',
+      'letters_learn_hint', 'letters_q', 'letters_win', 'letters_retry',
+      'shapes_q', 'colors_q', 'shapes_win', 'shapes_retry',
+      'memory_hint', 'memory_win', 'draw_hint',
+      'animals_hint', 'animals_q', 'animals_win', 'animals_retry'
+    ]);
+
+    function hasEffectiveClip(lang, id) {
+      return realClips.has(`${lang}:${id}`) || (lang === 'hi' && BUILTIN_AUDIO_IDS.has(id));
+    }
+
     function updateStudioBadge() {
       const lines = getStudioLines(state.lang);
-      const count = lines.filter(l => realClips.has(`${state.lang}:${l.id}`)).length;
+      const count = lines.filter(l => hasEffectiveClip(state.lang, l.id)).length;
       const badge = document.getElementById('studioCountBadge');
       if (badge) badge.textContent = `${count}/${lines.length}`;
       const pTxt = document.getElementById('studioProgressText');
@@ -1629,14 +1652,16 @@
           <div class="space-y-2">
             ${items.map(item => {
               const fullKey = `${state.lang}:${item.id}`;
-              const hasClip = realClips.has(fullKey);
+              const hasCustom = realClips.has(fullKey);
+              const hasBuiltin = state.lang === 'hi' && BUILTIN_AUDIO_IDS.has(item.id);
+              const hasClip = hasCustom || hasBuiltin;
               const isRec = recordingKey === fullKey;
               return `
                 <div class="rounded-2xl border ${hasClip ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-[var(--border)] bg-[var(--background)]'} p-3 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs sm:text-sm font-bold">${item.title}</span>
                     <span class="text-xs font-bold px-2 py-0.5 rounded-full ${hasClip ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}">
-                      ${hasClip ? (hi ? '✅ असली आवाज़' : '✅ Saved') : (hi ? 'खाली' : 'Empty')}
+                      ${hasCustom ? (hi ? '✅ अपनी आवाज़' : '✅ Saved') : hasBuiltin ? '✅ बिल्ट-इन असली आवाज़' : (hi ? 'खाली' : 'Empty')}
                     </span>
                   </div>
                   <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug">“${item.text}”</p>
@@ -1652,7 +1677,7 @@
                       📁 ${hi ? 'MP3/ऑडियो जोड़ें' : 'Upload Audio'}
                       <input type="file" accept="audio/*" data-upload="${fullKey}" class="upload-clip-input hidden" />
                     </label>
-                    ${hasClip ? `
+                    ${hasCustom ? `
                       <button type="button" data-del="${fullKey}" class="del-clip-btn tap-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)]" title="${hi ? 'हटाएँ' : 'Delete'}">
                         🗑
                       </button>` : ''}
@@ -1704,8 +1729,13 @@
       }));
 
       list.querySelectorAll('.play-clip-btn').forEach(btn => btn.addEventListener('click', () => {
-        const url = realClips.get(btn.dataset.play);
-        if (url) playClipDataUrl(url);
+        const fullKey = btn.dataset.play;
+        const url = realClips.get(fullKey);
+        if (url) { playClipDataUrl(url); return; }
+        const [kLang, kId] = fullKey.split(':');
+        if (kLang === 'hi' && BUILTIN_AUDIO_IDS.has(kId)) {
+          playClipDataUrl(`audio/${kId}.mp3`);
+        }
       }));
 
       list.querySelectorAll('.upload-clip-input').forEach(inp => inp.addEventListener('change', async () => {
@@ -1766,12 +1796,22 @@
         return;
       }
 
-      // 2) Fallback to Master Mood Voice Clip (works everywhere in the app!)
+      // 2) Play permanent built-in MP3 clip (Hindi, or when onlyRealVoice is active)
+      if (opts.clipKey && BUILTIN_AUDIO_IDS.has(opts.clipKey) && (state.lang === 'hi' || state.onlyRealVoice)) {
+        playClipDataUrl(`audio/${opts.clipKey}.mp3`);
+        return;
+      }
+
+      // 3) Fallback to Master Mood Voice Clip (works everywhere in the app!)
       const moodId = resolveMasterMood(opts.clipKey, opts.mood);
       if (moodId) {
         const masterKey = `${state.lang}:${moodId}`;
         if (realClips.has(masterKey)) {
           playClipDataUrl(realClips.get(masterKey));
+          return;
+        }
+        if (BUILTIN_AUDIO_IDS.has(moodId) && (state.lang === 'hi' || state.onlyRealVoice)) {
+          playClipDataUrl(`audio/${moodId}.mp3`);
           return;
         }
       }
