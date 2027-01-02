@@ -1853,34 +1853,48 @@
       return null;
     }
 
+    const masterAudio = new Audio();
+    masterAudio.preload = 'auto';
+    let masterAudioToken = 0;
+
     function playSingleUrlRaw(url) {
       return new Promise(resolve => {
+        const token = ++masterAudioToken;
         try {
-          const audio = new Audio(url);
-          activeAudioEl = audio;
-          audio.onplay = () => {
+          masterAudio.pause();
+          masterAudio.src = url;
+          masterAudio.load();
+          activeAudioEl = masterAudio;
+          masterAudio.onplay = () => {
+            if (masterAudioToken !== token) return;
             audioUnlocked = true;
             pendingAutoClip = null;
             pendingAutoSequence = null;
             hideAudioUnlockBanner();
             setSpeakingUI(true);
           };
-          audio.onended = () => {
-            if (activeAudioEl === audio) activeAudioEl = null;
+          masterAudio.onended = () => {
+            if (masterAudioToken !== token) return;
+            if (activeAudioEl === masterAudio) activeAudioEl = null;
             resolve('ended');
           };
-          audio.onerror = () => {
-            if (activeAudioEl === audio) activeAudioEl = null;
+          masterAudio.onerror = () => {
+            if (masterAudioToken !== token) return;
+            if (activeAudioEl === masterAudio) activeAudioEl = null;
             resolve('error');
           };
-          audio.play().catch(err => {
-            if (activeAudioEl === audio) activeAudioEl = null;
-            if (!audioUnlocked || (err && (err.name === 'NotAllowedError' || String(err).includes('NotAllowed')))) {
-              resolve('blocked');
-            } else {
-              resolve('error');
-            }
-          });
+          const p = masterAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(err => {
+              if (masterAudioToken !== token) return;
+              if (activeAudioEl === masterAudio) activeAudioEl = null;
+              if (!audioUnlocked || (err && (err.name === 'NotAllowedError' || String(err).includes('NotAllowed')))) {
+                resolve('blocked');
+              } else {
+                resolve('error');
+              }
+            });
+          }
         } catch (_) {
           resolve('error');
         }
@@ -2075,6 +2089,7 @@
 
     function stopSpeech() {
       speechSeqId += 1;
+      masterAudioToken += 1;
       clearSpeakingOpts();
       clearTimeout(speakTimer);
       activeUtterance = null;
@@ -4974,7 +4989,7 @@
     }
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
       });
     }
   </script>
