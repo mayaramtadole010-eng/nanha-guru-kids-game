@@ -1352,7 +1352,7 @@
           showFeedback(t('hattrickMsg'), 'good');
           launchConfetti(55);
           speakText(t('hattrickMsg'), { clipKey: 'hattrick' });
-        }, 700);
+        }, 1900);
       }
       if (!dailyGoal.claimed && dailyGoal.count >= DAILY_TARGET) {
         dailyGoal.claimed = true;
@@ -1362,7 +1362,7 @@
           launchConfetti(90);
           showFeedback(t('dailyGoalDone'), 'good');
           speakText(t('dailyGoalDone'), { clipKey: 'daily_goal' });
-        }, bonusGiven ? 2200 : 850);
+        }, bonusGiven ? 3800 : 1950);
       }
       saveDailyGoal();
       saveState();
@@ -3690,7 +3690,7 @@
       }));
 
       if (autoSpeak && state.autoRead) {
-        speakText(allDone ? t('stickerAllUnlocked') : t('stickersSub'));
+        speakText(allDone ? t('stickerAllUnlocked') : t('stickersSub'), { mood: allDone ? 'master_win' : 'master_question' });
       }
     }
 
@@ -4475,7 +4475,7 @@
         const quotes = t('owlQuotes');
         const q = quotes[Math.floor(Math.random() * quotes.length)];
         showFeedback('🦉 ' + q, 'good');
-        speakText(q, { force: true });
+        speakText(q, { force: true, clipKey: 'welcome', mood: 'master_welcome' });
       } else {
         switchTab('home');
       }
@@ -5022,6 +5022,13 @@
     }
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
+ner('load', () => {
         navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
       });
     }
