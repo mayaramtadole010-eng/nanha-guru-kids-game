@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/sitemap.xml
