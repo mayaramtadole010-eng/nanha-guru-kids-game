@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nanha-guru-v13';
+const CACHE_NAME = 'nanha-guru-v14';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -3258,60 +3258,103 @@
       }
     }
 
-    // ---------- LETTERS MODULE (Hindi Varnamala & English ABC) ----------
+    // ---------- LETTERS MODULE (Complete 49-Letter Hindi Varnamala & English ABC) ----------
     const LETTERS_HI = [
-      { char: 'अ', word: 'अनार', emoji: '🍎' },
-      { char: 'आ', word: 'आम', emoji: '🥭' },
-      { char: 'इ', word: 'इमली', emoji: '🌿' },
-      { char: 'ई', word: 'ईख', emoji: '🎋' },
-      { char: 'उ', word: 'उल्लू', emoji: '🦉' },
-      { char: 'ऊ', word: 'ऊन', emoji: '🧶' },
-      { char: 'ए', word: 'एड़ी', emoji: '🦶' },
-      { char: 'ओ', word: 'ओखली', emoji: '🥣' },
-      { char: 'क', word: 'कबूतर', emoji: '🕊️' },
-      { char: 'ख', word: 'खरगोश', emoji: '🐇' },
-      { char: 'ग', word: 'गमला', emoji: '🪴' },
-      { char: 'घ', word: 'घर', emoji: '🏠' },
-      { char: 'च', word: 'चम्मच', emoji: '🥄' },
-      { char: 'त', word: 'तरबूज', emoji: '🍉' },
-      { char: 'प', word: 'पतंग', emoji: '🪁' },
-      { char: 'म', word: 'मछली', emoji: '🐟' },
-      { char: 'र', word: 'रथ', emoji: '🛞' },
-      { char: 'स', word: 'सूरज', emoji: '☀️' },
+      // Existing 0..17 (clipIdx preserved 100%)
+      { char: 'अ', word: 'अनार', emoji: '🍎', group: 'swar', clipIdx: 0 },
+      { char: 'आ', word: 'आम', emoji: '🥭', group: 'swar', clipIdx: 1 },
+      { char: 'इ', word: 'इमली', emoji: '🌿', group: 'swar', clipIdx: 2 },
+      { char: 'ई', word: 'ईख', emoji: '🎋', group: 'swar', clipIdx: 3 },
+      { char: 'उ', word: 'उल्लू', emoji: '🦉', group: 'swar', clipIdx: 4 },
+      { char: 'ऊ', word: 'ऊन', emoji: '🧶', group: 'swar', clipIdx: 5 },
+      { char: 'ए', word: 'एड़ी', emoji: '🦶', group: 'swar', clipIdx: 6 },
+      { char: 'ओ', word: 'ओखली', emoji: '🥣', group: 'swar', clipIdx: 7 },
+      { char: 'क', word: 'कबूतर', emoji: '🕊️', group: 'vyanjan', clipIdx: 8 },
+      { char: 'ख', word: 'खरगोश', emoji: '🐇', group: 'vyanjan', clipIdx: 9 },
+      { char: 'ग', word: 'गमला', emoji: '🪴', group: 'vyanjan', clipIdx: 10 },
+      { char: 'घ', word: 'घर', emoji: '🏠', group: 'vyanjan', clipIdx: 11 },
+      { char: 'च', word: 'चम्मच', emoji: '🥄', group: 'vyanjan', clipIdx: 12 },
+      { char: 'त', word: 'तरबूज', emoji: '🍉', group: 'vyanjan', clipIdx: 13 },
+      { char: 'प', word: 'पतंग', emoji: '🪁', group: 'vyanjan', clipIdx: 14 },
+      { char: 'म', word: 'मछली', emoji: '🐟', group: 'vyanjan', clipIdx: 15 },
+      { char: 'र', word: 'रथ', emoji: '🛞', group: 'vyanjan', clipIdx: 16 },
+      { char: 'स', word: 'सूरज', emoji: '☀️', group: 'vyanjan', clipIdx: 17 },
+      // Remaining 5 Swara (18..22)
+      { char: 'ऋ', word: 'ऋषि', emoji: '🧘', group: 'swar', clipIdx: 18 },
+      { char: 'ऐ', word: 'ऐनक', emoji: '👓', group: 'swar', clipIdx: 19 },
+      { char: 'औ', word: 'औरत', emoji: '👩', group: 'swar', clipIdx: 20 },
+      { char: 'अं', word: 'अंगूर', emoji: '🍇', group: 'swar', clipIdx: 21 },
+      { char: 'अः', word: 'खाली', emoji: '✨', group: 'swar', clipIdx: 22 },
+      // Remaining 26 Vyanjan + Sanyukt (23..48)
+      { char: 'छ', word: 'छतरी', emoji: '☂️', group: 'vyanjan', clipIdx: 23 },
+      { char: 'ज', word: 'जहाज़', emoji: '🚢', group: 'vyanjan', clipIdx: 24 },
+      { char: 'झ', word: 'झंडा', emoji: '🚩', group: 'vyanjan', clipIdx: 25 },
+      { char: 'ञ', word: 'खाली', emoji: '✨', group: 'vyanjan', clipIdx: 26 },
+      { char: 'ट', word: 'टमाटर', emoji: '🍅', group: 'vyanjan', clipIdx: 27 },
+      { char: 'ठ', word: 'ठठेरा', emoji: '🔨', group: 'vyanjan', clipIdx: 28 },
+      { char: 'ड', word: 'डमरू', emoji: '🥁', group: 'vyanjan', clipIdx: 29 },
+      { char: 'ढ', word: 'ढोलक', emoji: '🪘', group: 'vyanjan', clipIdx: 30 },
+      { char: 'ण', word: 'खाली', emoji: '✨', group: 'vyanjan', clipIdx: 31 },
+      { char: 'थ', word: 'थर्मस', emoji: '🧴', group: 'vyanjan', clipIdx: 32 },
+      { char: 'द', word: 'दवात', emoji: '🖋️', group: 'vyanjan', clipIdx: 33 },
+      { char: 'ध', word: 'धनुष', emoji: '🏹', group: 'vyanjan', clipIdx: 34 },
+      { char: 'न', word: 'नल', emoji: '🚰', group: 'vyanjan', clipIdx: 35 },
+      { char: 'फ', word: 'फल', emoji: '🍎', group: 'vyanjan', clipIdx: 36 },
+      { char: 'ब', word: 'बतख', emoji: '🦆', group: 'vyanjan', clipIdx: 37 },
+      { char: 'भ', word: 'भालू', emoji: '🐻', group: 'vyanjan', clipIdx: 38 },
+      { char: 'य', word: 'यज्ञ', emoji: '🔥', group: 'vyanjan', clipIdx: 39 },
+      { char: 'ल', word: 'लट्टू', emoji: '🪀', group: 'vyanjan', clipIdx: 40 },
+      { char: 'व', word: 'वन', emoji: '🌳', group: 'vyanjan', clipIdx: 41 },
+      { char: 'श', word: 'शलगम', emoji: '🥬', group: 'vyanjan', clipIdx: 42 },
+      { char: 'ष', word: 'षट्कोण', emoji: '🛑', group: 'vyanjan', clipIdx: 43 },
+      { char: 'ह', word: 'हल', emoji: '🚜', group: 'vyanjan', clipIdx: 44 },
+      { char: 'क्ष', word: 'क्षत्रिय', emoji: '🛡️', group: 'vyanjan', clipIdx: 45 },
+      { char: 'त्र', word: 'त्रिशूल', emoji: '🔱', group: 'vyanjan', clipIdx: 46 },
+      { char: 'ज्ञ', word: 'ज्ञानी', emoji: '📚', group: 'vyanjan', clipIdx: 47 },
+      { char: 'ङ', word: 'खाली', emoji: '✨', group: 'vyanjan', clipIdx: 48 },
     ];
     const LETTERS_EN = [
-      { char: 'A', word: 'Apple', emoji: '🍎' },
-      { char: 'B', word: 'Ball', emoji: '⚽' },
-      { char: 'C', word: 'Cat', emoji: '🐱' },
-      { char: 'D', word: 'Dog', emoji: '🐶' },
-      { char: 'E', word: 'Elephant', emoji: '🐘' },
-      { char: 'F', word: 'Fish', emoji: '🐟' },
-      { char: 'G', word: 'Grapes', emoji: '🍇' },
-      { char: 'H', word: 'House', emoji: '🏠' },
-      { char: 'I', word: 'Ice Cream', emoji: '🍦' },
-      { char: 'J', word: 'Jug', emoji: '🫗' },
-      { char: 'K', word: 'Kite', emoji: '🪁' },
-      { char: 'L', word: 'Lion', emoji: '🦁' },
-      { char: 'M', word: 'Mango', emoji: '🥭' },
-      { char: 'N', word: 'Nest', emoji: '🪹' },
-      { char: 'O', word: 'Owl', emoji: '🦉' },
-      { char: 'P', word: 'Parrot', emoji: '🦜' },
-      { char: 'Q', word: 'Queen', emoji: '👑' },
-      { char: 'R', word: 'Rabbit', emoji: '🐇' },
-      { char: 'S', word: 'Sun', emoji: '☀️' },
-      { char: 'T', word: 'Tiger', emoji: '🐯' },
-      { char: 'U', word: 'Umbrella', emoji: '☂️' },
-      { char: 'V', word: 'Van', emoji: '🚐' },
-      { char: 'W', word: 'Watch', emoji: '⌚' },
-      { char: 'X', word: 'Xylophone', emoji: '🎼' },
-      { char: 'Y', word: 'Yak', emoji: '🐃' },
-      { char: 'Z', word: 'Zebra', emoji: '🦓' },
+      { char: 'A', word: 'Apple', emoji: '🍎', clipIdx: 0 },
+      { char: 'B', word: 'Ball', emoji: '⚽', clipIdx: 1 },
+      { char: 'C', word: 'Cat', emoji: '🐱', clipIdx: 2 },
+      { char: 'D', word: 'Dog', emoji: '🐶', clipIdx: 3 },
+      { char: 'E', word: 'Elephant', emoji: '🐘', clipIdx: 4 },
+      { char: 'F', word: 'Fish', emoji: '🐟', clipIdx: 5 },
+      { char: 'G', word: 'Grapes', emoji: '🍇', clipIdx: 6 },
+      { char: 'H', word: 'House', emoji: '🏠', clipIdx: 7 },
+      { char: 'I', word: 'Ice Cream', emoji: '🍦', clipIdx: 8 },
+      { char: 'J', word: 'Jug', emoji: '🫗', clipIdx: 9 },
+      { char: 'K', word: 'Kite', emoji: '🪁', clipIdx: 10 },
+      { char: 'L', word: 'Lion', emoji: '🦁', clipIdx: 11 },
+      { char: 'M', word: 'Mango', emoji: '🥭', clipIdx: 12 },
+      { char: 'N', word: 'Nest', emoji: '🪹', clipIdx: 13 },
+      { char: 'O', word: 'Owl', emoji: '🦉', clipIdx: 14 },
+      { char: 'P', word: 'Parrot', emoji: '🦜', clipIdx: 15 },
+      { char: 'Q', word: 'Queen', emoji: '👑', clipIdx: 16 },
+      { char: 'R', word: 'Rabbit', emoji: '🐇', clipIdx: 17 },
+      { char: 'S', word: 'Sun', emoji: '☀️', clipIdx: 18 },
+      { char: 'T', word: 'Tiger', emoji: '🐯', clipIdx: 19 },
+      { char: 'U', word: 'Umbrella', emoji: '☂️', clipIdx: 20 },
+      { char: 'V', word: 'Van', emoji: '🚐', clipIdx: 21 },
+      { char: 'W', word: 'Watch', emoji: '⌚', clipIdx: 22 },
+      { char: 'X', word: 'Xylophone', emoji: '🎼', clipIdx: 23 },
+      { char: 'Y', word: 'Yak', emoji: '🐃', clipIdx: 24 },
+      { char: 'Z', word: 'Zebra', emoji: '🦓', clipIdx: 25 },
     ];
+    let hiLetterGroup = 'swar'; // 'swar' | 'vyanjan'
+
+    function getLetterClipKey(item) {
+      if (!item) return null;
+      const idx = Number.isInteger(item.clipIdx) ? item.clipIdx : (state.lang === 'hi' ? LETTERS_HI : LETTERS_EN).findIndex(x => x.char === item.char);
+      return idx >= 0 ? `letter_${state.lang}_${idx}` : null;
+    }
 
     function getActiveLettersPool() {
-      const full = state.lang === 'hi' ? LETTERS_HI : LETTERS_EN;
-      if (state.ageGroup === '3-5') return full.slice(0, state.lang === 'hi' ? 8 : 10);
-      return full;
+      if (state.lang === 'hi') {
+        return LETTERS_HI.filter(x => x.group === hiLetterGroup);
+      }
+      if (state.ageGroup === '3-5') return LETTERS_EN.slice(0, 10);
+      return LETTERS_EN;
     }
 
     function generateLetterQuiz() {
@@ -3331,21 +3374,56 @@
       const pool = getActiveLettersPool();
       if (selectedLetterIdx >= pool.length) selectedLetterIdx = 0;
       const main = document.getElementById('mainView');
+      const hi = state.lang === 'hi';
+
+      const groupTabsHtml = hi ? `
+        <div class="flex gap-2">
+          <button data-lg="swar" class="lg-btn tap-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-extrabold border ${hiLetterGroup === 'swar' ? 'bg-amber-400 text-amber-950 border-amber-600' : 'bg-[var(--content)] border-[var(--border)]'}">
+            🗣️ स्वर (13)
+          </button>
+          <button data-lg="vyanjan" class="lg-btn tap-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-extrabold border ${hiLetterGroup === 'vyanjan' ? 'bg-amber-400 text-amber-950 border-amber-600' : 'bg-[var(--content)] border-[var(--border)]'}">
+            🔤 व्यंजन (36)
+          </button>
+        </div>
+      ` : '';
+
+      const modeTabsHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button data-lm="learn" class="lm-btn tap-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border ${lettersMode === 'learn' ? 'bg-violet-500 text-white border-transparent' : 'bg-[var(--content)] border-[var(--border)]'}">${t('lettersLearnMode')}</button>
+            <button data-lm="quiz" class="lm-btn tap-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border ${lettersMode === 'quiz' ? 'bg-violet-500 text-white border-transparent' : 'bg-[var(--content)] border-[var(--border)]'}">${t('lettersQuizMode')}</button>
+            <button data-lm="trace" class="lm-btn tap-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border ${lettersMode === 'trace' ? 'bg-violet-500 text-white border-transparent' : 'bg-[var(--content)] border-[var(--border)]'}">${hi ? '✍️ लिखो' : '✍️ Trace'}</button>
+          </div>
+          <button id="letterSpeakBtn" class="speak-ui-btn tap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[var(--content)] border border-[var(--border)]">
+            ${t('speakBtn')}
+          </button>
+        </div>
+      `;
+
+      const wireGroupAndMode = () => {
+        main.querySelectorAll('.lg-btn').forEach(b => b.addEventListener('click', () => {
+          playTone('tap');
+          hiLetterGroup = b.dataset.lg;
+          selectedLetterIdx = 0;
+          if (lettersMode === 'quiz') generateLetterQuiz();
+          renderLetters(true);
+        }));
+        main.querySelectorAll('.lm-btn').forEach(b => b.addEventListener('click', () => {
+          playTone('tap');
+          lettersMode = b.dataset.lm;
+          if (lettersMode === 'quiz') generateLetterQuiz();
+          renderLetters(true);
+        }));
+      };
 
       if (lettersMode === 'learn') {
         const cur = pool[selectedLetterIdx];
-        const phrase = state.lang === 'hi' ? `${cur.char}, ${cur.char} से ${cur.word}` : `${cur.char}, ${cur.char} for ${cur.word}`;
+        const phrase = hi ? `${cur.char}, ${cur.char} से ${cur.word}` : `${cur.char}, ${cur.char} for ${cur.word}`;
+        const curClip = getLetterClipKey(cur);
         main.innerHTML = `
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-4 ${animate ? 'anim-pop' : ''}">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex gap-2">
-                <button data-lm="learn" class="lm-btn tap-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-violet-500 text-white border-transparent">${t('lettersLearnMode')}</button>
-                <button data-lm="quiz" class="lm-btn tap-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-[var(--content)] border-[var(--border)]">${t('lettersQuizMode')}</button>
-              </div>
-              <button id="letterSpeakBtn" class="speak-ui-btn tap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[var(--content)] border border-[var(--border)]">
-                ${t('speakBtn')}
-              </button>
-            </div>
+            ${groupTabsHtml}
+            ${modeTabsHtml}
 
             <div class="rounded-3xl bg-gradient-to-br from-violet-400/20 to-fuchsia-400/10 border border-[var(--border)] p-5 flex items-center justify-center gap-6">
               <div class="text-6xl sm:text-7xl font-extrabold text-violet-600 select-none">${cur.char}</div>
@@ -3357,40 +3435,138 @@
 
             <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
               ${pool.map((item, idx) => `
-                <button data-lidx="${idx}" class="letter-tile tap-btn p-3 rounded-2xl border-2 text-center transition-all ${
+                <button data-lidx="${idx}" class="letter-tile tap-btn p-2.5 rounded-2xl border-2 text-center transition-all ${
                   idx === selectedLetterIdx
                     ? 'border-violet-500 bg-violet-500/15 scale-[1.03]'
                     : 'border-[var(--border)] bg-[var(--content)] hover:border-violet-400'
                 }">
                   <div class="text-2xl sm:text-3xl font-extrabold">${item.char}</div>
-                  <div class="text-lg">${item.emoji}</div>
+                  <div class="text-base">${item.emoji}</div>
                 </button>
               `).join('')}
             </div>
           </section>
         `;
 
+        wireGroupAndMode();
         document.getElementById('letterSpeakBtn').addEventListener('click', () => {
-          const idx = Math.min(pool.length - 1, selectedLetterIdx);
-          toggleSpeak(phrase, { clipKey: `letter_${state.lang}_${idx}` });
+          toggleSpeak(phrase, { clipKey: curClip, mood: 'master_question' });
         });
-        main.querySelectorAll('.lm-btn').forEach(b => b.addEventListener('click', () => {
-          playTone('tap');
-          lettersMode = b.dataset.lm;
-          if (lettersMode === 'quiz') generateLetterQuiz();
-          renderLetters(true);
-        }));
         main.querySelectorAll('.letter-tile').forEach(b => b.addEventListener('click', () => {
           selectedLetterIdx = Number(b.dataset.lidx);
           playTone('pop');
           const item = pool[selectedLetterIdx];
-          const p = state.lang === 'hi' ? `${item.char}, ${item.char} से ${item.word}` : `${item.char}, ${item.char} for ${item.word}`;
+          const p = hi ? `${item.char}, ${item.char} से ${item.word}` : `${item.char}, ${item.char} for ${item.word}`;
           renderLetters(false, false);
-          speakText(p, { force: true, clipKey: `letter_${state.lang}_${selectedLetterIdx}`, mood: 'master_question' });
+          speakText(p, { force: true, clipKey: getLetterClipKey(item), mood: 'master_question' });
         }));
-        if (autoSpeak && state.autoRead) {
-          const idx = Math.min(pool.length - 1, selectedLetterIdx);
-          playAudioSequence(['letters_learn_hint', { clip: `letter_${state.lang}_${idx}` }]);
+        if (autoSpeak && state.autoRead && curClip) {
+          playAudioSequence(['letters_learn_hint', { clip: curClip }]);
+        }
+        return;
+      }
+
+      if (lettersMode === 'trace') {
+        const cur = pool[selectedLetterIdx];
+        const phrase = hi ? `${cur.char}, ${cur.char} से ${cur.word}` : `${cur.char}, ${cur.char} for ${cur.word}`;
+        const curClip = getLetterClipKey(cur);
+        main.innerHTML = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-4 ${animate ? 'anim-pop' : ''}">
+            ${groupTabsHtml}
+            ${modeTabsHtml}
+
+            <div class="text-center text-sm font-bold text-[var(--muted-foreground)]">
+              ${hi ? `उंगली या माउस से "${cur.char}" (${cur.word} ${cur.emoji}) पर लिखो!` : `Trace the letter "${cur.char}" (${cur.word} ${cur.emoji}) with your finger!`}
+            </div>
+
+            <div class="relative mx-auto w-full max-w-[300px] h-[250px] rounded-3xl bg-amber-50 border-4 border-dashed border-violet-400 overflow-hidden touch-none select-none shadow-inner">
+              <div class="absolute inset-0 flex items-center justify-center text-[150px] font-extrabold text-violet-300/60 pointer-events-none select-none leading-none">${cur.char}</div>
+              <canvas id="letterTraceCanvas" width="300" height="250" class="relative z-10 w-full h-full cursor-crosshair"></canvas>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2">
+              <button id="ltPrevBtn" class="tap-btn px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold text-xs sm:text-sm">⬅️ ${hi ? 'पिछला' : 'Prev'}</button>
+              <button id="ltClearBtn" class="tap-btn px-3.5 py-2 rounded-xl bg-rose-100 text-rose-800 border border-rose-300 font-bold text-xs sm:text-sm">🧹 ${hi ? 'साफ़ करें' : 'Clear'}</button>
+              <button id="ltDoneBtn" class="tap-btn px-4 py-2 rounded-xl bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">✅ ${hi ? 'लिख लिया! (+1 ⭐)' : 'Done! (+1 ⭐)'}</button>
+              <button id="ltNextBtn" class="tap-btn px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-bold text-xs sm:text-sm">${hi ? 'अगला' : 'Next'} ➡️</button>
+            </div>
+          </section>
+        `;
+
+        wireGroupAndMode();
+        document.getElementById('letterSpeakBtn').addEventListener('click', () => {
+          toggleSpeak(phrase, { clipKey: curClip, mood: 'master_question' });
+        });
+
+        const cvs = document.getElementById('letterTraceCanvas');
+        const ctx = cvs.getContext('2d');
+        let drawing = false;
+        let hasInk = false;
+        const getPt = e => {
+          const r = cvs.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: ((cx - r.left) / r.width) * cvs.width, y: ((cy - r.top) / r.height) * cvs.height };
+        };
+        const startDraw = e => {
+          e.preventDefault();
+          drawing = true;
+          const p = getPt(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#7c3aed';
+        };
+        const moveDraw = e => {
+          if (!drawing) return;
+          e.preventDefault();
+          hasInk = true;
+          const p = getPt(e);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        };
+        const endDraw = () => { drawing = false; };
+        cvs.addEventListener('pointerdown', startDraw);
+        cvs.addEventListener('pointermove', moveDraw);
+        window.addEventListener('pointerup', endDraw);
+
+        document.getElementById('ltClearBtn').addEventListener('click', () => {
+          playTone('tap');
+          hasInk = false;
+          ctx.clearRect(0, 0, cvs.width, cvs.height);
+        });
+        document.getElementById('ltPrevBtn').addEventListener('click', () => {
+          playTone('tap');
+          selectedLetterIdx = (selectedLetterIdx - 1 + pool.length) % pool.length;
+          renderLetters(true);
+        });
+        document.getElementById('ltNextBtn').addEventListener('click', () => {
+          playTone('tap');
+          selectedLetterIdx = (selectedLetterIdx + 1) % pool.length;
+          renderLetters(true);
+        });
+        document.getElementById('ltDoneBtn').addEventListener('click', () => {
+          if (!hasInk) {
+            playTone('wrong');
+            showFeedback(hi ? 'पहले उंगली से अक्षर के ऊपर लिखो दोस्त! ✍️' : 'Trace over the letter first! ✍️', 'warn');
+            return;
+          }
+          state.stars += 1;
+          state.gamesWon += 1;
+          trackAnswerProgress('letters', true, 1, hi ? { letterHi: cur.char } : { letterEn: cur.char });
+          recordWin();
+          playTone('bigwin');
+          launchConfetti(50);
+          showFeedback(hi ? `वाह! "${cur.char}" बहुत सुंदर लिखा! +1 ⭐` : `Great tracing "${cur.char}"! +1 ⭐`, 'good');
+          speakText(t('lettersWin'), { clipKey: 'letters_win' });
+          selectedLetterIdx = (selectedLetterIdx + 1) % pool.length;
+          setTimeout(() => { if (currentTab === 'letters' && lettersMode === 'trace') renderLetters(true); }, 1200);
+        });
+
+        if (autoSpeak && state.autoRead && curClip) {
+          speakText(phrase, { clipKey: curClip, mood: 'master_question' });
         }
         return;
       }
@@ -3398,21 +3574,14 @@
       // Quiz mode
       if (!letterQuiz) generateLetterQuiz();
       const q = letterQuiz;
-      const prompt = state.lang === 'hi'
+      const prompt = hi
         ? `अक्षर "${q.target.char}" (${q.target.word}) ढूँढो!`
         : `Find the letter "${q.target.char}" (${q.target.word})!`;
 
       main.innerHTML = `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-4 anim-pop">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex gap-2">
-              <button data-lm="learn" class="lm-btn tap-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-[var(--content)] border-[var(--border)]">${t('lettersLearnMode')}</button>
-              <button data-lm="quiz" class="lm-btn tap-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-violet-500 text-white border-transparent">${t('lettersQuizMode')}</button>
-            </div>
-            <button id="letterSpeakBtn" class="speak-ui-btn tap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[var(--content)] border border-[var(--border)]">
-              ${t('speakBtn')}
-            </button>
-          </div>
+          ${groupTabsHtml}
+          ${modeTabsHtml}
 
           <div class="text-center space-y-2 py-2">
             <div class="text-5xl select-none">${q.target.emoji}</div>
@@ -3436,33 +3605,30 @@
         </section>
       `;
 
+      wireGroupAndMode();
       const lOptBtns = Array.from(main.querySelectorAll('.l-opt-btn'));
-      const targetIdx = pool.findIndex(x => x.char === q.target.char);
+      const targetClip = getLetterClipKey(q.target);
       const letterSeq = [
         'letters_q',
-        ...(targetIdx >= 0 ? [{ clip: `letter_${state.lang}_${targetIdx}`, pauseAfterMs: 180 }] : []),
+        ...(targetClip ? [{ clip: targetClip, pauseAfterMs: 180 }] : []),
       ];
       q.options.forEach((opt, i) => {
         const el = lOptBtns[i];
-        const oIdx = pool.findIndex(x => x.char === opt.char);
+        const oClip = getLetterClipKey(opt);
         if (i < 4) letterSeq.push({ clip: `opt_${i + 1}`, el });
-        if (oIdx >= 0) letterSeq.push({ clip: `letter_${state.lang}_${oIdx}`, el, pauseAfterMs: 100 });
+        if (i === q.options.length - 1) letterSeq.push({ clip: 'opt_ya', el });
+        if (oClip) letterSeq.push({ clip: oClip, el, pauseAfterMs: 100 });
       });
 
       document.getElementById('letterSpeakBtn').addEventListener('click', () => toggleAudioSequence(letterSeq, prompt, { clipKey: 'letters_q', mood: 'master_question' }));
-      main.querySelectorAll('.lm-btn').forEach(b => b.addEventListener('click', () => {
-        playTone('tap');
-        lettersMode = b.dataset.lm;
-        renderLetters(true);
-      }));
       lOptBtns.forEach(b => b.addEventListener('click', () => {
         if (letterQuizAnswered) return;
         if (b.dataset.char === q.target.char) {
           letterQuizAnswered = true;
-          b.className = 'l-opt-btn tap-btn min-h-[82px] rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white text-4xl font-extrabold flex items-center justify-center';
+          b.className = 'l-opt-btn tap-btn min-h-[92px] p-2 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white text-4xl font-extrabold flex flex-col items-center justify-center gap-1';
           state.stars += 1;
           state.gamesWon += 1;
-          trackAnswerProgress('letters', true, 1, state.lang === 'hi' ? { letterHi: q.target.char } : { letterEn: q.target.char });
+          trackAnswerProgress('letters', true, 1, hi ? { letterHi: q.target.char } : { letterEn: q.target.char });
           recordWin();
           playTone('success');
           launchConfetti(45);
@@ -3474,7 +3640,7 @@
           setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-400'), 450);
           playTone('wrong');
           resetCombo();
-          trackAnswerProgress('letters', false, 0, state.lang === 'hi' ? { letterHi: q.target.char } : { letterEn: q.target.char });
+          trackAnswerProgress('letters', false, 0, hi ? { letterHi: q.target.char } : { letterEn: q.target.char });
           showFeedback(t('lettersRetry'), 'warn');
           speakText(t('lettersRetry'), { clipKey: 'letters_retry' });
         }
@@ -3485,7 +3651,7 @@
         renderLetters(true);
       });
       if (autoSpeak && state.autoRead && !letterQuizAnswered) {
-        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(letterSeq);
+        if (hi || state.onlyRealVoice) playAudioSequence(letterSeq);
         else speakText(prompt, { clipKey: 'letters_q', mood: 'master_question' });
       }
     }
