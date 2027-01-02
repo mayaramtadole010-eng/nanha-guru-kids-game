@@ -4507,7 +4507,12 @@
             </button>
           </div>
 
-          <h2 class="text-lg sm:text-2xl font-extrabold text-center py-2">${prompt}</h2>
+          <div class="text-center space-y-2 py-1">
+            <h2 class="text-lg sm:text-2xl font-extrabold">${prompt}</h2>
+            <button id="animalCueBtn" type="button" class="tap-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-400 text-amber-950 border-b-2 border-amber-600 text-xs sm:text-sm font-extrabold shadow-sm">
+              🔊 ${state.lang === 'hi' ? 'आवाज़ फिर सुनें' : 'Replay Sound'}
+            </button>
+          </div>
 
           <div class="grid grid-cols-2 gap-3">
             ${q.options.map((opt, idx) => `
@@ -4536,8 +4541,21 @@
         animalSeq.push({ clip: `animal_name_${opt.id}`, el, pauseAfterMs: 110 });
       });
 
+      const playQuizWithCue = () => {
+        playAnimalSynth(q.target.id);
+        setTimeout(() => {
+          if (currentTab !== 'animals' || animalsMode !== 'quiz') return;
+          if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(animalSeq);
+          else speakText(prompt, { clipKey: 'animals_q', mood: 'master_question' });
+        }, 550);
+      };
+
+      document.getElementById('animalCueBtn').addEventListener('click', () => {
+        playAnimalSynth(q.target.id);
+      });
       document.getElementById('animalSpeakBtn').addEventListener('click', () => {
-        toggleAudioSequence(animalSeq, prompt, { clipKey: 'animals_q', mood: 'master_question' });
+        if (isSpeaking) stopSpeech();
+        else playQuizWithCue();
       });
       main.querySelectorAll('.am-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
@@ -4574,8 +4592,7 @@
         renderAnimals(true, true);
       });
       if (autoSpeak && state.autoRead && !animalQuizAnswered) {
-        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(animalSeq);
-        else speakText(prompt, { clipKey: 'animals_q', mood: 'master_question' });
+        playQuizWithCue();
       }
     }
 
