@@ -2072,7 +2072,7 @@
       const custom = realClips.get(`${state.lang}:${clipId}`);
       if (custom) return custom;
       if (BUILTIN_AUDIO_IDS.has(clipId) && (state.lang === 'hi' || state.onlyRealVoice)) {
-        return `audio/${clipId}.mp3`;
+        return `audio/${clipId}.mp3?v=20`;
       }
       return null;
     }
@@ -2286,7 +2286,7 @@
         if (url) { playClipDataUrl(url); return; }
         const [kLang, kId] = fullKey.split(':');
         if (kLang === 'hi' && BUILTIN_AUDIO_IDS.has(kId)) {
-          playClipDataUrl(`audio/${kId}.mp3`);
+          playClipDataUrl(`audio/${kId}.mp3?v=20`);
         }
       }));
 
@@ -2354,7 +2354,7 @@
 
       // 2) Play permanent built-in MP3 clip (Hindi, or when onlyRealVoice is active)
       if (opts.clipKey && BUILTIN_AUDIO_IDS.has(opts.clipKey) && (state.lang === 'hi' || state.onlyRealVoice)) {
-        playClipDataUrl(`audio/${opts.clipKey}.mp3`);
+        playClipDataUrl(`audio/${opts.clipKey}.mp3?v=20`);
         return;
       }
 
@@ -2367,7 +2367,7 @@
           return;
         }
         if (BUILTIN_AUDIO_IDS.has(moodId) && (state.lang === 'hi' || state.onlyRealVoice)) {
-          playClipDataUrl(`audio/${moodId}.mp3`);
+          playClipDataUrl(`audio/${moodId}.mp3?v=20`);
           return;
         }
       }
