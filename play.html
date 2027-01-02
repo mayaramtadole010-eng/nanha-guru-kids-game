@@ -2634,9 +2634,10 @@
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            ${p.options.map(opt => `
-              <button data-ans="${opt}" class="ans-btn tap-btn min-h-[64px] rounded-2xl text-2xl sm:text-3xl font-extrabold border-2 border-[var(--border)] bg-[var(--content)] hover:border-amber-400 tabular-nums">
-                ${opt}
+            ${p.options.map((opt, idx) => `
+              <button data-ans="${opt}" class="ans-btn tap-btn min-h-[78px] rounded-2xl p-2 border-2 border-[var(--border)] bg-[var(--content)] hover:border-amber-400 flex flex-col items-center justify-center gap-1">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900">${idx + 1}</span>
+                <span class="text-2xl sm:text-3xl font-extrabold tabular-nums">${opt}</span>
               </button>
             `).join('')}
           </div>
@@ -2688,14 +2689,14 @@
         const val = Number(b.dataset.ans);
         if (val === p.ans) {
           mathAnswered = true;
-          b.className = 'ans-btn tap-btn min-h-[64px] rounded-2xl text-2xl sm:text-3xl font-extrabold border-2 border-emerald-500 bg-emerald-500 text-white tabular-nums';
+          b.className = 'ans-btn tap-btn min-h-[78px] rounded-2xl p-2 border-2 border-emerald-500 bg-emerald-500 text-white flex flex-col items-center justify-center gap-1';
           state.stars += 1;
           state.mathSolved += 1;
           recordWin();
           playTone('success');
           launchConfetti(45);
           const list = t('mathGreat');
-          const msg = list[Math.floor(Math.random() * list.length)];
+          const msg = list[0];
           showFeedback(msg, 'good');
           speakText(msg, { clipKey: 'math_win' });
           document.getElementById('mathNextBtn').classList.remove('hidden');
@@ -2883,15 +2884,16 @@
           sciStep += 1;
           const stepObj = steps[idx];
           const msg = stepObj.msg;
-          showFeedback(msg, 'good');
           if (sciStep === steps.length) {
             state.stars += 2;
             state.scienceDone += 1;
             recordWin();
             playTone('bigwin');
             launchConfetti(65);
-            speakText(msg + ' ' + doneMsg, { clipKey: `${sciSub}_done` });
+            showFeedback(doneMsg, 'good');
+            speakText(doneMsg, { clipKey: `${sciSub}_done` });
           } else {
+            showFeedback(msg, 'good');
             playTone(stepObj.id === 'water' || stepObj.id === 'rain' ? 'splash' : 'success');
             speakText(msg, { clipKey: `${sciSub}_${idx}` });
           }
@@ -3025,8 +3027,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${scene.choices.map((c, idx) => `
-              <button data-c="${idx}" class="choice-btn tap-btn p-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-sky-400 font-bold text-base text-left flex items-center gap-3 min-h-[68px]">
-                <span class="text-2xl">${idx === 0 ? '🅰️' : '🅱️'}</span>
+              <button data-c="${idx}" class="choice-btn tap-btn p-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-sky-400 font-bold text-base text-center sm:text-left flex flex-col items-center sm:items-start gap-2 min-h-[78px]">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-900">${idx + 1}</span>
                 <span>${c.text}</span>
               </button>
             `).join('')}
@@ -3164,7 +3166,7 @@
     function generateLetterQuiz() {
       const pool = getActiveLettersPool();
       const target = pool[Math.floor(Math.random() * pool.length)];
-      const optCount = state.ageGroup === '3-5' ? 4 : 6;
+      const optCount = 4;
       const chosen = new Set([target]);
       while (chosen.size < Math.min(optCount, pool.length)) {
         chosen.add(pool[Math.floor(Math.random() * pool.length)]);
@@ -3266,10 +3268,11 @@
             <h2 class="text-lg sm:text-2xl font-extrabold">${prompt}</h2>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            ${q.options.map(opt => `
-              <button data-char="${opt.char}" class="l-opt-btn tap-btn min-h-[82px] rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-violet-400 text-4xl font-extrabold flex items-center justify-center">
-                ${opt.char}
+          <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+            ${q.options.map((opt, idx) => `
+              <button data-char="${opt.char}" class="l-opt-btn tap-btn min-h-[92px] p-2 rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-violet-400 flex flex-col items-center justify-center gap-1">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-900">${idx + 1}</span>
+                <span class="text-4xl font-extrabold">${opt.char}</span>
               </button>
             `).join('')}
           </div>
@@ -3405,8 +3408,9 @@
           <h2 class="text-xl sm:text-2xl font-extrabold text-center py-2">${prompt}</h2>
 
           <div class="grid grid-cols-2 gap-3">
-            ${q.options.map(opt => `
-              <button data-sid="${opt.id}" aria-label="${opt[state.lang]}" class="shape-opt tap-btn p-5 rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-rose-400 flex flex-col items-center justify-center gap-2 min-h-[120px]">
+            ${q.options.map((opt, idx) => `
+              <button data-sid="${opt.id}" aria-label="${opt[state.lang]}" class="shape-opt tap-btn p-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-rose-400 flex flex-col items-center justify-center gap-2 min-h-[126px]">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-900">${idx + 1}</span>
                 ${shapesMode === 'shape'
                   ? renderShapeSvg(opt.id, opt.color)
                   : `<div class="w-16 h-16 rounded-full border-4 border-white shadow-md" style="background:${opt.hex}"></div>`
@@ -4095,8 +4099,9 @@
           <h2 class="text-lg sm:text-2xl font-extrabold text-center py-2">${prompt}</h2>
 
           <div class="grid grid-cols-2 gap-3">
-            ${q.options.map(opt => `
-              <button data-ansid="${opt.id}" class="a-opt-btn tap-btn p-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-amber-400 flex flex-col items-center justify-center gap-1 min-h-[110px]">
+            ${q.options.map((opt, idx) => `
+              <button data-ansid="${opt.id}" class="a-opt-btn tap-btn p-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-amber-400 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900">${idx + 1}</span>
                 <span class="text-5xl select-none">${opt.emoji}</span>
                 <span class="text-sm sm:text-base font-extrabold">${opt[state.lang]}</span>
               </button>
@@ -4216,9 +4221,10 @@
           <h2 class="text-lg sm:text-2xl font-extrabold text-center py-1">${prompt}</h2>
 
           <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto">
-            ${q.options.map(em => `
-              <button data-odd="${em}" class="odd-opt tap-btn min-h-[116px] rounded-3xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-amber-400 text-6xl flex items-center justify-center">
-                ${em}
+            ${q.options.map((em, idx) => `
+              <button data-odd="${em}" class="odd-opt tap-btn min-h-[122px] p-3 rounded-3xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-amber-400 flex flex-col items-center justify-center gap-1">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900">${idx + 1}</span>
+                <span class="text-6xl select-none">${em}</span>
               </button>
             `).join('')}
           </div>
@@ -4248,15 +4254,15 @@
         if (oddAnswered) return;
         if (b.dataset.odd === q.odd) {
           oddAnswered = true;
-          b.className = 'odd-opt tap-btn min-h-[116px] rounded-3xl border-2 border-emerald-500 bg-emerald-500/20 text-6xl flex items-center justify-center scale-105';
+          b.className = 'odd-opt tap-btn min-h-[122px] p-3 rounded-3xl border-2 border-emerald-500 bg-emerald-500/20 flex flex-col items-center justify-center gap-1 scale-105';
           state.stars += 1;
           state.gamesWon += 1;
           recordWin();
           playTone('success');
           launchConfetti(45);
-          const winMsg = `${t('shapesWin')} ${q[state.lang]}`;
+          const winMsg = q[state.lang];
           showFeedback(winMsg, 'good');
-          if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(['shapes_win', `odd_win_${q.idx}`], { force: true });
+          if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence([`odd_win_${q.idx}`], { force: true });
           else speakText(winMsg, { clipKey: 'shapes_win', mood: 'master_win' });
           document.getElementById('oddNextBtn').classList.remove('hidden');
         } else {
@@ -4808,8 +4814,9 @@
         ];
         bodyHtml = `
           <div class="grid grid-cols-2 gap-3.5">
-            ${favs.map(f => `
-              <button type="button" data-fav="${f.id}" class="ob-fav-btn toy-card tap-btn p-5 rounded-3xl bg-gradient-to-br ${f.cls} border-2 text-center space-y-1.5">
+            ${favs.map((f, idx) => `
+              <button type="button" data-fav="${f.id}" class="ob-fav-btn toy-card tap-btn p-4 rounded-3xl bg-gradient-to-br ${f.cls} border-2 text-center flex flex-col items-center justify-center gap-1.5">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white/75 text-slate-900">${idx + 1}</span>
                 <div class="text-5xl">${f.emoji}</div>
                 <div class="text-base sm:text-lg font-extrabold">${f.label}</div>
               </button>
@@ -4828,9 +4835,10 @@
               ${puzzlePrompt}
             </div>
             <div class="grid grid-cols-3 gap-3">
-              ${opts.map(v => `
-                <button type="button" data-ans="${v}" data-correct="${correct}" class="ob-ans-btn toy-card tap-btn py-5 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 border-2 border-indigo-700 text-white text-3xl sm:text-4xl font-extrabold tabular-nums">
-                  ${v}
+              ${opts.map((v, idx) => `
+                <button type="button" data-ans="${v}" data-correct="${correct}" class="ob-ans-btn toy-card tap-btn py-4 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 border-2 border-indigo-700 text-white flex flex-col items-center justify-center gap-1">
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white/25 text-white">${idx + 1}</span>
+                  <span class="text-3xl sm:text-4xl font-extrabold tabular-nums">${v}</span>
                 </button>
               `).join('')}
             </div>
