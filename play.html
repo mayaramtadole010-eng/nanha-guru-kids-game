@@ -76,6 +76,11 @@
     .anim-pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
     .rain-line { animation: rainDrop 1.2s linear infinite; }
     .is-speaking { animation: speakingRing 1.15s ease-out infinite; }
+    .speaking-opt {
+      box-shadow: 0 0 0 4px #fbbf24, 0 12px 24px rgba(245, 158, 11, 0.35) !important;
+      transform: scale(1.04) !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
     .eq-bar { display: inline-block; width: 3px; height: 10px; border-radius: 2px; background: currentColor; animation: eqBounce 0.6s ease-in-out infinite; }
     .eq-bar:nth-child(2) { animation-delay: 0.15s; }
     .eq-bar:nth-child(3) { animation-delay: 0.3s; }
@@ -1746,24 +1751,7 @@
       return lines;
     }
 
-    const BUILTIN_AUDIO_IDS = new Set([
-      'master_welcome', 'master_question', 'master_win', 'master_retry', 'master_hattrick', 'master_goal', 'master_sleep',
-      'ob_q_age', 'ob_q_fav', 'ob_q_puzzle',
-      'math_q_count', 'math_q_add', 'math_q_sub', 'math_win', 'math_retry',
-      'num_1', 'num_2', 'num_3', 'num_4', 'num_5', 'num_6', 'num_7', 'num_8', 'num_9', 'num_10',
-      'sci_hint', 'plant_0', 'plant_1', 'plant_2', 'plant_3', 'plant_done',
-      'rain_0', 'rain_1', 'rain_2', 'rain_3', 'rain_done', 'sci_wrong',
-      'story_morning_s0', 'story_morning_s0_good', 'story_morning_s0_bad', 'story_morning_s1', 'story_morning_s1_good', 'story_morning_s1_bad',
-      'story_water_s0', 'story_water_s0_good', 'story_water_s0_bad', 'story_water_s1', 'story_water_s1_good', 'story_water_s1_bad',
-      'story_sharing_s0', 'story_sharing_s0_good', 'story_sharing_s0_bad', 'story_sharing_s1', 'story_sharing_s1_good', 'story_sharing_s1_bad',
-      'story_truth_s0', 'story_truth_s0_good', 'story_truth_s0_bad', 'story_truth_s1', 'story_truth_s1_good', 'story_truth_s1_bad',
-      'story_earth_s0', 'story_earth_s0_good', 'story_earth_s0_bad', 'story_earth_s1', 'story_earth_s1_good', 'story_earth_s1_bad',
-      'story_done',
-      'letters_learn_hint', 'letters_q', 'letters_win', 'letters_retry',
-      'shapes_q', 'colors_q', 'shapes_win', 'shapes_retry',
-      'memory_hint', 'memory_win', 'draw_hint',
-      'animals_hint', 'animals_q', 'animals_win', 'animals_retry'
-    ]);
+    const BUILTIN_AUDIO_IDS = new Set(["animal_call_bee","animal_call_bird","animal_call_cat","animal_call_cow","animal_call_dog","animal_call_duck","animal_call_elephant","animal_call_frog","animal_call_horse","animal_call_lion","animal_call_monkey","animal_call_owl","animal_name_bee","animal_name_bird","animal_name_cat","animal_name_cow","animal_name_dog","animal_name_duck","animal_name_elephant","animal_name_frog","animal_name_horse","animal_name_lion","animal_name_monkey","animal_name_owl","animals_hint","animals_q","animals_q_prefix","animals_retry","animals_win","color_blue","color_brown","color_green","color_orange","color_pink","color_purple","color_red","color_yellow","colors_q","colors_q_prefix","conn_aur","conn_guna","conn_hain_gino","conn_kitna","conn_mese","conn_milakar","conn_nikal","conn_pahada","conn_yahan_kitne","draw_hint","fruit_apples","fruit_balloons","fruit_mangoes","fruit_oranges","fruit_stars","letter_en_0","letter_en_1","letter_en_10","letter_en_11","letter_en_12","letter_en_13","letter_en_14","letter_en_15","letter_en_16","letter_en_17","letter_en_18","letter_en_19","letter_en_2","letter_en_20","letter_en_21","letter_en_22","letter_en_23","letter_en_24","letter_en_25","letter_en_3","letter_en_4","letter_en_5","letter_en_6","letter_en_7","letter_en_8","letter_en_9","letter_hi_0","letter_hi_1","letter_hi_10","letter_hi_11","letter_hi_12","letter_hi_13","letter_hi_14","letter_hi_15","letter_hi_16","letter_hi_17","letter_hi_2","letter_hi_3","letter_hi_4","letter_hi_5","letter_hi_6","letter_hi_7","letter_hi_8","letter_hi_9","letters_learn_hint","letters_q","letters_retry","letters_win","master_goal","master_hattrick","master_question","master_retry","master_sleep","master_welcome","master_win","math_q_add","math_q_count","math_q_sub","math_q_table","math_retry","math_win","memory_hint","memory_win","num_0","num_1","num_10","num_11","num_12","num_13","num_14","num_15","num_16","num_17","num_18","num_19","num_2","num_20","num_21","num_22","num_23","num_24","num_25","num_26","num_27","num_28","num_29","num_3","num_30","num_31","num_32","num_33","num_34","num_35","num_36","num_37","num_38","num_39","num_4","num_40","num_41","num_42","num_43","num_44","num_45","num_46","num_47","num_48","num_49","num_5","num_50","num_6","num_7","num_8","num_9","ob_age_3","ob_age_4","ob_age_5","ob_age_6","ob_age_7","ob_age_8","ob_fav_animals","ob_fav_drawing","ob_fav_math","ob_fav_story","ob_puzzle_35","ob_puzzle_68","ob_q_age","ob_q_fav","ob_q_name","ob_q_puzzle","odd_item_1","odd_item_10","odd_item_11","odd_item_12","odd_item_13","odd_item_14","odd_item_15","odd_item_16","odd_item_17","odd_item_18","odd_item_19","odd_item_2","odd_item_20","odd_item_21","odd_item_22","odd_item_23","odd_item_24","odd_item_25","odd_item_26","odd_item_27","odd_item_28","odd_item_29","odd_item_3","odd_item_30","odd_item_31","odd_item_32","odd_item_4","odd_item_5","odd_item_6","odd_item_7","odd_item_8","odd_item_9","odd_q","odd_win_0","odd_win_1","odd_win_2","odd_win_3","odd_win_4","odd_win_5","odd_win_6","odd_win_7","opt_1","opt_2","opt_3","opt_4","opt_ya","plant_0","plant_1","plant_2","plant_3","plant_done","rain_0","rain_1","rain_2","rain_3","rain_done","sci_hint","sci_wrong","shape_circle","shape_diamond","shape_heart","shape_hexagon","shape_oval","shape_square","shape_star","shape_triangle","shapes_q","shapes_q_prefix","shapes_retry","shapes_win","story_crow_s0","story_crow_s0_bad","story_crow_s0_c1","story_crow_s0_c2","story_crow_s0_good","story_crow_s1","story_crow_s1_bad","story_crow_s1_c1","story_crow_s1_c2","story_crow_s1_good","story_diwali_s0","story_diwali_s0_bad","story_diwali_s0_c1","story_diwali_s0_c2","story_diwali_s0_good","story_diwali_s1","story_diwali_s1_bad","story_diwali_s1_c1","story_diwali_s1_c2","story_diwali_s1_good","story_done","story_earth_s0","story_earth_s0_bad","story_earth_s0_c1","story_earth_s0_c2","story_earth_s0_good","story_earth_s1","story_earth_s1_bad","story_earth_s1_c1","story_earth_s1_c2","story_earth_s1_good","story_morning_s0","story_morning_s0_bad","story_morning_s0_c1","story_morning_s0_c2","story_morning_s0_good","story_morning_s1","story_morning_s1_bad","story_morning_s1_c1","story_morning_s1_c2","story_morning_s1_good","story_rabbit_s0","story_rabbit_s0_bad","story_rabbit_s0_c1","story_rabbit_s0_c2","story_rabbit_s0_good","story_rabbit_s1","story_rabbit_s1_bad","story_rabbit_s1_c1","story_rabbit_s1_c2","story_rabbit_s1_good","story_sharing_s0","story_sharing_s0_bad","story_sharing_s0_c1","story_sharing_s0_c2","story_sharing_s0_good","story_sharing_s1","story_sharing_s1_bad","story_sharing_s1_c1","story_sharing_s1_c2","story_sharing_s1_good","story_truth_s0","story_truth_s0_bad","story_truth_s0_c1","story_truth_s0_c2","story_truth_s0_good","story_truth_s1","story_truth_s1_bad","story_truth_s1_c1","story_truth_s1_c2","story_truth_s1_good","story_water_s0","story_water_s0_bad","story_water_s0_c1","story_water_s0_c2","story_water_s0_good","story_water_s1","story_water_s1_bad","story_water_s1_c1","story_water_s1_c2","story_water_s1_good"]);
 
     function hasEffectiveClip(lang, id) {
       return realClips.has(`${lang}:${id}`) || (lang === 'hi' && BUILTIN_AUDIO_IDS.has(id));
@@ -1815,7 +1803,13 @@
     }
 
     let pendingAutoClip = null;
+    let pendingAutoSequence = null;
     let audioUnlocked = false;
+    let speechSeqId = 0;
+
+    function clearSpeakingOpts() {
+      document.querySelectorAll('.speaking-opt').forEach(el => el.classList.remove('speaking-opt'));
+    }
     function hideAudioUnlockBanner() {
       const b = document.getElementById('audioUnlockBanner');
       if (b) b.remove();
@@ -1830,6 +1824,14 @@
       document.body.appendChild(b);
     }
     function handleFirstAudioUnlock() {
+      if (pendingAutoSequence) {
+        const seq = pendingAutoSequence;
+        pendingAutoSequence = null;
+        hideAudioUnlockBanner();
+        try { ensureAudio(); } catch (_) {}
+        playAudioSequence(seq.steps, seq.opts);
+        return;
+      }
       if (!pendingAutoClip) return;
       const clip = pendingAutoClip;
       pendingAutoClip = null;
@@ -1841,41 +1843,106 @@
       document.addEventListener(ev, handleFirstAudioUnlock, { capture: true, passive: true });
     });
 
-    async function playClipDataUrl(dataUrl) {
-      pendingAutoClip = null;
-      hideAudioUnlockBanner();
-      stopSpeech();
+    function resolveClipUrl(clipId) {
+      if (!clipId) return null;
+      const custom = realClips.get(`${state.lang}:${clipId}`);
+      if (custom) return custom;
+      if (BUILTIN_AUDIO_IDS.has(clipId) && (state.lang === 'hi' || state.onlyRealVoice)) {
+        return `audio/${clipId}.mp3`;
+      }
+      return null;
+    }
+
+    function playSingleUrlRaw(url) {
       return new Promise(resolve => {
         try {
-          const audio = new Audio(dataUrl);
+          const audio = new Audio(url);
           activeAudioEl = audio;
           audio.onplay = () => {
             audioUnlocked = true;
             pendingAutoClip = null;
+            pendingAutoSequence = null;
             hideAudioUnlockBanner();
             setSpeakingUI(true);
           };
           audio.onended = () => {
-            if (activeAudioEl === audio) { activeAudioEl = null; setSpeakingUI(false); }
-            resolve(true);
+            if (activeAudioEl === audio) activeAudioEl = null;
+            resolve('ended');
           };
           audio.onerror = () => {
-            if (activeAudioEl === audio) { activeAudioEl = null; setSpeakingUI(false); }
-            resolve(false);
+            if (activeAudioEl === audio) activeAudioEl = null;
+            resolve('error');
           };
           audio.play().catch(err => {
-            if (activeAudioEl === audio) { activeAudioEl = null; setSpeakingUI(false); }
+            if (activeAudioEl === audio) activeAudioEl = null;
             if (!audioUnlocked || (err && (err.name === 'NotAllowedError' || String(err).includes('NotAllowed')))) {
-              pendingAutoClip = dataUrl;
-              showAudioUnlockBanner();
+              resolve('blocked');
+            } else {
+              resolve('error');
             }
-            resolve(false);
           });
         } catch (_) {
-          setSpeakingUI(false);
-          resolve(false);
+          resolve('error');
         }
       });
+    }
+
+    async function playAudioSequence(steps, opts = {}) {
+      if (!state.sound && !opts.force) return;
+      if (!Array.isArray(steps) || steps.length === 0) return;
+      stopSpeech();
+      const mySeq = speechSeqId;
+      pendingAutoClip = null;
+      pendingAutoSequence = null;
+      hideAudioUnlockBanner();
+
+      for (const rawStep of steps) {
+        if (speechSeqId !== mySeq) break;
+        const item = typeof rawStep === 'string' ? { clip: rawStep } : rawStep;
+        clearSpeakingOpts();
+        if (item.el && item.el.classList) item.el.classList.add('speaking-opt');
+        const url = item.clip ? resolveClipUrl(item.clip) : null;
+        if (url) {
+          const status = await playSingleUrlRaw(url);
+          if (status === 'blocked') {
+            clearSpeakingOpts();
+            setSpeakingUI(false);
+            pendingAutoSequence = { steps, opts };
+            showAudioUnlockBanner();
+            return;
+          }
+        }
+        if (speechSeqId !== mySeq) break;
+        if (item.pauseAfterMs) {
+          await new Promise(r => setTimeout(r, item.pauseAfterMs));
+        }
+      }
+      if (speechSeqId === mySeq) {
+        clearSpeakingOpts();
+        setSpeakingUI(false);
+      }
+    }
+
+    function toggleAudioSequence(steps, fallbackText, opts = {}) {
+      if (isSpeaking) stopSpeech();
+      else if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(steps, { ...opts, force: true });
+      else speakText(fallbackText, { ...opts, force: true });
+    }
+
+    async function playClipDataUrl(dataUrl) {
+      pendingAutoClip = null;
+      pendingAutoSequence = null;
+      hideAudioUnlockBanner();
+      stopSpeech();
+      const status = await playSingleUrlRaw(dataUrl);
+      if (status === 'blocked') {
+        pendingAutoClip = dataUrl;
+        showAudioUnlockBanner();
+        setSpeakingUI(false);
+        return false;
+      }
+      setSpeakingUI(false);
+      return status === 'ended';
     }
 
     function renderVoiceStudio() {
@@ -2007,6 +2074,8 @@
     }
 
     function stopSpeech() {
+      speechSeqId += 1;
+      clearSpeakingOpts();
       clearTimeout(speakTimer);
       activeUtterance = null;
       if (activeAudioEl) {
@@ -2560,7 +2629,7 @@
       main.querySelectorAll('.count-item').forEach(item => item.addEventListener('click', () => {
         playTone('pop');
         const num = Number(item.dataset.countNum);
-        speakText(String(num), { clipKey: num >= 1 && num <= 10 ? `num_${num}` : undefined });
+        speakText(String(num), { clipKey: num >= 0 && num <= 50 ? `num_${num}` : undefined });
       }));
 
       main.querySelectorAll('.mm-btn').forEach(b => b.addEventListener('click', () => {
@@ -2570,10 +2639,28 @@
         renderMath(true);
       }));
 
-      const mathClipKey = mathMode === 'count' ? 'math_q_count' : mathMode === 'add' ? 'math_q_add' : 'math_q_sub';
-      document.getElementById('mathSpeakBtn').addEventListener('click', () => toggleSpeak(prompt, { clipKey: mathClipKey, mood: 'master_question' }));
+      const ansBtns = Array.from(main.querySelectorAll('.ans-btn'));
+      const fruitClip = `fruit_${p.item.en}`;
+      const mathSeq = [];
+      if (p.mode === 'count') {
+        mathSeq.push('conn_yahan_kitne', fruitClip, { clip: 'conn_hain_gino', pauseAfterMs: 180 });
+      } else if (p.mode === 'add') {
+        mathSeq.push(`num_${p.a}`, fruitClip, 'conn_aur', `num_${p.b}`, fruitClip, { clip: 'conn_milakar', pauseAfterMs: 180 });
+      } else if (p.mode === 'table') {
+        mathSeq.push('conn_pahada', `num_${p.a}`, 'conn_guna', `num_${p.b}`, { clip: 'conn_kitna', pauseAfterMs: 180 });
+      } else {
+        mathSeq.push(`num_${p.a}`, fruitClip, 'conn_mese', `num_${p.b}`, { clip: 'conn_nikal', pauseAfterMs: 180 });
+      }
+      p.options.forEach((optVal, i) => {
+        const el = ansBtns[i];
+        mathSeq.push({ clip: `opt_${i + 1}`, el });
+        if (i === p.options.length - 1) mathSeq.push({ clip: 'opt_ya', el });
+        mathSeq.push({ clip: `num_${optVal}`, el, pauseAfterMs: 110 });
+      });
 
-      main.querySelectorAll('.ans-btn').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('mathSpeakBtn').addEventListener('click', () => toggleAudioSequence(mathSeq, prompt));
+
+      ansBtns.forEach(b => b.addEventListener('click', () => {
         if (mathAnswered) return;
         const val = Number(b.dataset.ans);
         if (val === p.ans) {
@@ -2606,7 +2693,8 @@
       });
 
       if (autoSpeak && state.autoRead && !mathAnswered) {
-        speakText(prompt, { clipKey: mathClipKey, mood: 'master_question' });
+        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(mathSeq);
+        else speakText(prompt);
       }
     }
 
@@ -2934,9 +3022,18 @@
         renderStory(false);
       });
 
-      document.getElementById('storySpeakBtn').addEventListener('click', () => toggleSpeak(scene.text, { clipKey: clipBase }));
+      const choiceBtns = Array.from(main.querySelectorAll('.choice-btn'));
+      const storySeq = [
+        { clip: clipBase, pauseAfterMs: 220 },
+        { clip: 'opt_1', el: choiceBtns[0] },
+        { clip: `${clipBase}_c1`, el: choiceBtns[0], pauseAfterMs: 160 },
+        { clip: 'opt_2', el: choiceBtns[1] },
+        { clip: `${clipBase}_c2`, el: choiceBtns[1] },
+      ];
 
-      main.querySelectorAll('.choice-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.getElementById('storySpeakBtn').addEventListener('click', () => toggleAudioSequence(storySeq, scene.text, { clipKey: clipBase }));
+
+      choiceBtns.forEach(btn => btn.addEventListener('click', () => {
         if (storyLocked) return;
         const c = scene.choices[Number(btn.dataset.c)];
         if (c.good) {
@@ -2973,7 +3070,8 @@
       }));
 
       if (autoSpeak && state.autoRead) {
-        speakText(scene.text, { clipKey: clipBase });
+        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(storySeq);
+        else speakText(scene.text, { clipKey: clipBase });
       }
     }
 
@@ -3089,7 +3187,10 @@
           </section>
         `;
 
-        document.getElementById('letterSpeakBtn').addEventListener('click', () => toggleSpeak(phrase));
+        document.getElementById('letterSpeakBtn').addEventListener('click', () => {
+          const idx = Math.min(pool.length - 1, selectedLetterIdx);
+          toggleSpeak(phrase, { clipKey: `letter_${state.lang}_${idx}` });
+        });
         main.querySelectorAll('.lm-btn').forEach(b => b.addEventListener('click', () => {
           playTone('tap');
           lettersMode = b.dataset.lm;
@@ -3102,9 +3203,12 @@
           const item = pool[selectedLetterIdx];
           const p = state.lang === 'hi' ? `${item.char}, ${item.char} से ${item.word}` : `${item.char}, ${item.char} for ${item.word}`;
           renderLetters(false, false);
-          speakText(p, { force: true, clipKey: 'letters_learn_hint', mood: 'master_question' });
+          speakText(p, { force: true, clipKey: `letter_${state.lang}_${selectedLetterIdx}`, mood: 'master_question' });
         }));
-        if (autoSpeak && state.autoRead) speakText(phrase, { clipKey: 'letters_learn_hint', mood: 'master_question' });
+        if (autoSpeak && state.autoRead) {
+          const idx = Math.min(pool.length - 1, selectedLetterIdx);
+          playAudioSequence(['letters_learn_hint', { clip: `letter_${state.lang}_${idx}` }]);
+        }
         return;
       }
 
@@ -3148,13 +3252,26 @@
         </section>
       `;
 
-      document.getElementById('letterSpeakBtn').addEventListener('click', () => toggleSpeak(prompt, { clipKey: 'letters_q', mood: 'master_question' }));
+      const lOptBtns = Array.from(main.querySelectorAll('.l-opt-btn'));
+      const targetIdx = pool.findIndex(x => x.char === q.target.char);
+      const letterSeq = [
+        'letters_q',
+        ...(targetIdx >= 0 ? [{ clip: `letter_${state.lang}_${targetIdx}`, pauseAfterMs: 180 }] : []),
+      ];
+      q.options.forEach((opt, i) => {
+        const el = lOptBtns[i];
+        const oIdx = pool.findIndex(x => x.char === opt.char);
+        if (i < 4) letterSeq.push({ clip: `opt_${i + 1}`, el });
+        if (oIdx >= 0) letterSeq.push({ clip: `letter_${state.lang}_${oIdx}`, el, pauseAfterMs: 100 });
+      });
+
+      document.getElementById('letterSpeakBtn').addEventListener('click', () => toggleAudioSequence(letterSeq, prompt, { clipKey: 'letters_q', mood: 'master_question' }));
       main.querySelectorAll('.lm-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
         lettersMode = b.dataset.lm;
         renderLetters(true);
       }));
-      main.querySelectorAll('.l-opt-btn').forEach(b => b.addEventListener('click', () => {
+      lOptBtns.forEach(b => b.addEventListener('click', () => {
         if (letterQuizAnswered) return;
         if (b.dataset.char === q.target.char) {
           letterQuizAnswered = true;
@@ -3181,7 +3298,10 @@
         generateLetterQuiz();
         renderLetters(true);
       });
-      if (autoSpeak && state.autoRead && !letterQuizAnswered) speakText(prompt, { clipKey: 'letters_q', mood: 'master_question' });
+      if (autoSpeak && state.autoRead && !letterQuizAnswered) {
+        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(letterSeq);
+        else speakText(prompt, { clipKey: 'letters_q', mood: 'master_question' });
+      }
     }
 
     // ---------- SHAPES & COLORS MODULE ----------
@@ -3273,15 +3393,28 @@
         </section>
       `;
 
+      const shapeOptBtns = Array.from(main.querySelectorAll('.shape-opt'));
+      const pref = shapesMode === 'shape' ? 'shape_' : 'color_';
+      const shapeSeq = [
+        shapesMode === 'shape' ? 'shapes_q_prefix' : 'colors_q_prefix',
+        { clip: pref + q.target.id, pauseAfterMs: 180 },
+      ];
+      q.options.forEach((opt, i) => {
+        const el = shapeOptBtns[i];
+        shapeSeq.push({ clip: `opt_${i + 1}`, el });
+        if (i === q.options.length - 1) shapeSeq.push({ clip: 'opt_ya', el });
+        shapeSeq.push({ clip: pref + opt.id, el, pauseAfterMs: 110 });
+      });
+
       const shapeClipKey = shapesMode === 'shape' ? 'shapes_q' : 'colors_q';
-      document.getElementById('shapeSpeakBtn').addEventListener('click', () => toggleSpeak(prompt, { clipKey: shapeClipKey, mood: 'master_question' }));
+      document.getElementById('shapeSpeakBtn').addEventListener('click', () => toggleAudioSequence(shapeSeq, prompt, { clipKey: shapeClipKey, mood: 'master_question' }));
       main.querySelectorAll('.sm-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
         shapesMode = b.dataset.sm;
         generateShapeQuiz();
         renderShapes(true);
       }));
-      main.querySelectorAll('.shape-opt').forEach(b => b.addEventListener('click', () => {
+      shapeOptBtns.forEach(b => b.addEventListener('click', () => {
         if (shapeQuizAnswered) return;
         if (b.dataset.sid === q.target.id) {
           shapeQuizAnswered = true;
@@ -3308,7 +3441,10 @@
         generateShapeQuiz();
         renderShapes(true);
       });
-      if (autoSpeak && state.autoRead && !shapeQuizAnswered) speakText(prompt, { clipKey: shapeClipKey, mood: 'master_question' });
+      if (autoSpeak && state.autoRead && !shapeQuizAnswered) {
+        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(shapeSeq);
+        else speakText(prompt, { clipKey: shapeClipKey, mood: 'master_question' });
+      }
     }
 
     // ---------- MEMORY CARD GAME MODULE ----------
@@ -3876,7 +4012,7 @@
           </section>
         `;
 
-        document.getElementById('animalSpeakBtn').addEventListener('click', () => toggleSpeak(callText));
+        document.getElementById('animalSpeakBtn').addEventListener('click', () => toggleSpeak(callText, { clipKey: `animal_call_${cur.id}` }));
         main.querySelectorAll('.am-btn').forEach(b => b.addEventListener('click', () => {
           playTone('tap');
           animalsMode = b.dataset.am;
@@ -3888,9 +4024,11 @@
           const a = pool.find(x => x.id === selectedAnimalId);
           playAnimalSynth(selectedAnimalId);
           renderAnimals(false, false);
-          if (a) speakText(state.lang === 'hi' ? a.callHi : a.callEn, { force: true });
+          if (a) speakText(state.lang === 'hi' ? a.callHi : a.callEn, { force: true, clipKey: `animal_call_${a.id}` });
         }));
-        if (autoSpeak && state.autoRead) speakText(t('animalsTapHint'), { clipKey: 'animals_hint', mood: 'master_question' });
+        if (autoSpeak && state.autoRead) {
+          playAudioSequence(['animals_hint', { clip: `animal_call_${cur.id}` }]);
+        }
         return;
       }
 
@@ -3933,16 +4071,25 @@
         </section>
       `;
 
+      const aOptBtns = Array.from(main.querySelectorAll('.a-opt-btn'));
+      const animalSeq = [{ clip: 'animals_q_prefix', pauseAfterMs: 160 }];
+      q.options.forEach((opt, i) => {
+        const el = aOptBtns[i];
+        animalSeq.push({ clip: `opt_${i + 1}`, el });
+        if (i === q.options.length - 1) animalSeq.push({ clip: 'opt_ya', el });
+        animalSeq.push({ clip: `animal_name_${opt.id}`, el, pauseAfterMs: 110 });
+      });
+
       document.getElementById('animalSpeakBtn').addEventListener('click', () => {
         playAnimalSynth(q.target.id);
-        toggleSpeak(prompt, { clipKey: 'animals_q', mood: 'master_question' });
+        toggleAudioSequence(animalSeq, prompt, { clipKey: 'animals_q', mood: 'master_question' });
       });
       main.querySelectorAll('.am-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
         animalsMode = b.dataset.am;
         renderAnimals(true, true);
       }));
-      main.querySelectorAll('.a-opt-btn').forEach(b => b.addEventListener('click', () => {
+      aOptBtns.forEach(b => b.addEventListener('click', () => {
         if (animalQuizAnswered) return;
         if (b.dataset.ansid === q.target.id) {
           animalQuizAnswered = true;
@@ -3972,11 +4119,22 @@
       });
       if (autoSpeak && state.autoRead && !animalQuizAnswered) {
         playAnimalSynth(q.target.id);
-        speakText(prompt, { clipKey: 'animals_q', mood: 'master_question' });
+        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(animalSeq);
+        else speakText(prompt, { clipKey: 'animals_q', mood: 'master_question' });
       }
     }
 
     // ---------- ODD ONE OUT PUZZLE MODULE ----------
+    const ODD_ITEM_CLIPS = {
+      '🍎': 'odd_item_1', '🍌': 'odd_item_2', '🥭': 'odd_item_3', '🚗': 'odd_item_4',
+      '🐶': 'odd_item_5', '🐱': 'odd_item_6', '🐄': 'odd_item_7', '✈️': 'odd_item_8',
+      '🌹': 'odd_item_9', '🌻': 'odd_item_10', '🌷': 'odd_item_11', '🐟': 'odd_item_12',
+      '☀️': 'odd_item_13', '🌙': 'odd_item_14', '⭐': 'odd_item_15', '👟': 'odd_item_16',
+      '🚌': 'odd_item_17', '🚂': 'odd_item_18', '🚲': 'odd_item_19', '🍉': 'odd_item_20',
+      '🐘': 'odd_item_21', '🦁': 'odd_item_22', '🦒': 'odd_item_23', '🍦': 'odd_item_24',
+      '✏️': 'odd_item_25', '📚': 'odd_item_26', '🎒': 'odd_item_27', '🐸': 'odd_item_28',
+      '🦜': 'odd_item_29', '🦆': 'odd_item_30', '🦉': 'odd_item_31', '🥕': 'odd_item_32',
+    };
     const ODD_PUZZLES = [
       { items: ['🍎', '🍌', '🥭', '🚗'], odd: '🚗', hi: 'बाक़ी सब फल हैं, कार गाड़ी है!', en: 'Others are fruits, car is a vehicle!' },
       { items: ['🐶', '🐱', '🐄', '✈️'], odd: '✈️', hi: 'बाक़ी सब जानवर हैं, हवाई जहाज़ उड़ता है!', en: 'Others are animals, airplane flies!' },
@@ -3992,8 +4150,9 @@
 
     function generateOddQuiz() {
       oddAnswered = false;
-      const p = ODD_PUZZLES[Math.floor(Math.random() * ODD_PUZZLES.length)];
-      oddProblem = { ...p, options: [...p.items].sort(() => Math.random() - 0.5) };
+      const idx = Math.floor(Math.random() * ODD_PUZZLES.length);
+      const p = ODD_PUZZLES[idx];
+      oddProblem = { ...p, idx, options: [...p.items].sort(() => Math.random() - 0.5) };
     }
 
     function renderOddGame(autoSpeak = false) {
@@ -4032,11 +4191,20 @@
         </section>
       `;
 
-      document.getElementById('oddSpeakBtn').addEventListener('click', () => {
-        toggleSpeak(prompt, { clipKey: 'odd_q', mood: 'master_question' });
+      const oddOptBtns = Array.from(main.querySelectorAll('.odd-opt'));
+      const oddSeq = [{ clip: 'odd_q', pauseAfterMs: 180 }];
+      q.options.forEach((em, i) => {
+        const el = oddOptBtns[i];
+        oddSeq.push({ clip: `opt_${i + 1}`, el });
+        if (i === q.options.length - 1) oddSeq.push({ clip: 'opt_ya', el });
+        if (ODD_ITEM_CLIPS[em]) oddSeq.push({ clip: ODD_ITEM_CLIPS[em], el, pauseAfterMs: 110 });
       });
 
-      main.querySelectorAll('.odd-opt').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('oddSpeakBtn').addEventListener('click', () => {
+        toggleAudioSequence(oddSeq, prompt, { clipKey: 'odd_q', mood: 'master_question' });
+      });
+
+      oddOptBtns.forEach(b => b.addEventListener('click', () => {
         if (oddAnswered) return;
         if (b.dataset.odd === q.odd) {
           oddAnswered = true;
@@ -4048,7 +4216,8 @@
           launchConfetti(45);
           const winMsg = `${t('shapesWin')} ${q[state.lang]}`;
           showFeedback(winMsg, 'good');
-          speakText(winMsg, { clipKey: 'shapes_win', mood: 'master_win' });
+          if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(['shapes_win', `odd_win_${q.idx}`], { force: true });
+          else speakText(winMsg, { clipKey: 'shapes_win', mood: 'master_win' });
           document.getElementById('oddNextBtn').classList.remove('hidden');
         } else {
           b.classList.add('anim-wiggle', 'border-rose-400');
@@ -4067,7 +4236,8 @@
       });
 
       if (autoSpeak && state.autoRead && !oddAnswered) {
-        speakText(prompt, { clipKey: 'odd_q', mood: 'master_question' });
+        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(oddSeq);
+        else speakText(prompt, { clipKey: 'odd_q', mood: 'master_question' });
       }
     }
 
@@ -4665,10 +4835,30 @@
         </div>
       `;
 
-      const obClipKey = obStep === 0 ? 'welcome' : obStep === 1 ? 'ob_q_age' : obStep === 2 ? 'ob_q_fav' : 'ob_q_puzzle';
+      const obClipKey = obStep === 0 ? 'ob_q_name' : obStep === 1 ? 'ob_q_age' : obStep === 2 ? 'ob_q_fav' : 'ob_q_puzzle';
       const obMood = obStep === 0 ? 'master_welcome' : 'master_question';
+      let obSeq = [obClipKey];
+      if (obStep === 1) {
+        obSeq = [{ clip: 'ob_q_age', pauseAfterMs: 160 }];
+        box.querySelectorAll('.ob-age-btn').forEach(b => obSeq.push({ clip: `ob_age_${b.dataset.obage}`, el: b, pauseAfterMs: 90 }));
+      } else if (obStep === 2) {
+        obSeq = [{ clip: 'ob_q_fav', pauseAfterMs: 160 }];
+        box.querySelectorAll('.ob-fav-btn').forEach((b, i) => {
+          obSeq.push({ clip: `opt_${i + 1}`, el: b });
+          obSeq.push({ clip: `ob_fav_${b.dataset.fav}`, el: b, pauseAfterMs: 100 });
+        });
+      } else if (obStep === 3) {
+        obSeq = ['ob_q_puzzle', { clip: obTemp.age >= 6 ? 'ob_puzzle_68' : 'ob_puzzle_35', pauseAfterMs: 180 }];
+        const ansBtns = Array.from(box.querySelectorAll('.ob-ans-btn'));
+        ansBtns.forEach((b, i) => {
+          obSeq.push({ clip: `opt_${i + 1}`, el: b });
+          if (i === ansBtns.length - 1) obSeq.push({ clip: 'opt_ya', el: b });
+          obSeq.push({ clip: `num_${b.dataset.ans}`, el: b, pauseAfterMs: 100 });
+        });
+      }
+
       document.getElementById('obSpeakBtn').addEventListener('click', () => {
-        toggleSpeak(speech, { clipKey: obClipKey, mood: obMood });
+        toggleAudioSequence(obSeq, speech, { clipKey: obClipKey, mood: obMood });
       });
 
       document.getElementById('obVoiceBtn').addEventListener('click', () => {
@@ -4755,7 +4945,8 @@
       }
 
       if (autoSpeak && state.autoRead) {
-        speakText(speech, { clipKey: obClipKey, mood: obMood });
+        if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(obSeq);
+        else speakText(speech, { clipKey: obClipKey, mood: obMood });
       }
     }
 
