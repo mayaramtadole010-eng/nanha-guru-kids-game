@@ -1823,7 +1823,13 @@
       b.textContent = state.lang === 'hi' ? '🔊 आवाज़ सुनने के लिए स्क्रीन पर कहीं भी टैप करें' : '🔊 Tap anywhere to hear Nanha Guru';
       document.body.appendChild(b);
     }
-    function handleFirstAudioUnlock() {
+    function handleFirstAudioUnlock(e) {
+      if (e && e.target && e.target.closest && e.target.closest('.speak-ui-btn')) {
+        pendingAutoSequence = null;
+        pendingAutoClip = null;
+        hideAudioUnlockBanner();
+        return;
+      }
       if (pendingAutoSequence) {
         const seq = pendingAutoSequence;
         pendingAutoSequence = null;
@@ -1839,8 +1845,8 @@
       try { ensureAudio(); } catch (_) {}
       playClipDataUrl(clip);
     }
-    ['click', 'touchend', 'keydown'].forEach(ev => {
-      document.addEventListener(ev, handleFirstAudioUnlock, { capture: true, passive: true });
+    ['click', 'keydown'].forEach(ev => {
+      document.addEventListener(ev, handleFirstAudioUnlock, { capture: true });
     });
 
     function resolveClipUrl(clipId) {
@@ -3048,33 +3054,37 @@
 
       document.getElementById('storySpeakBtn').addEventListener('click', () => toggleAudioSequence(storySeq, scene.text, { clipKey: clipBase }));
 
-      choiceBtns.forEach(btn => btn.addEventListener('click', () => {
+      choiceBtns.forEach(btn => btn.addEventListener('click', async () => {
         if (storyLocked) return;
         const c = scene.choices[Number(btn.dataset.c)];
         if (c.good) {
           storyLocked = true;
           btn.className = 'choice-btn tap-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/20 font-bold text-base text-left flex items-center gap-3 min-h-[68px]';
           showFeedback(c.reply, 'good');
-          speakText(c.reply, { clipKey: `${clipBase}_good` });
           playTone('success');
           launchConfetti(40);
-          setTimeout(() => {
-            if (storySceneIdx < storyData.scenes.length - 1) {
-              storySceneIdx += 1;
-              renderStory(true);
-            } else {
-              storyFinished = true;
-              state.stars += 3;
-              state.storiesDone += 1;
-              if (!state.completedStories.includes(storyObj.id)) {
-                state.completedStories.push(storyObj.id);
-              }
-              recordWin();
-              playTone('bigwin');
-              launchConfetti(75);
-              renderStory(true);
+          if (state.lang === 'hi' || state.onlyRealVoice) {
+            await playAudioSequence([{ clip: `${clipBase}_good`, pauseAfterMs: 300 }], { force: true });
+          } else {
+            speakText(c.reply, { clipKey: `${clipBase}_good` });
+            await new Promise(r => setTimeout(r, 2600));
+          }
+          if (currentTab !== 'story' || !activeStoryId) return;
+          if (storySceneIdx < storyData.scenes.length - 1) {
+            storySceneIdx += 1;
+            renderStory(true);
+          } else {
+            storyFinished = true;
+            state.stars += 3;
+            state.storiesDone += 1;
+            if (!state.completedStories.includes(storyObj.id)) {
+              state.completedStories.push(storyObj.id);
             }
-          }, 2100);
+            recordWin();
+            playTone('bigwin');
+            launchConfetti(75);
+            renderStory(true);
+          }
         } else {
           btn.classList.add('anim-wiggle', 'border-amber-400');
           setTimeout(() => btn.classList.remove('anim-wiggle', 'border-amber-400'), 450);
@@ -3651,7 +3661,7 @@
         if (isUnlocked) {
           playTone('pop');
           showFeedback(`${st.emoji} ${msg}`, 'good');
-          speakText(msg, { force: true });
+          speakText(msg, { force: true, mood: 'master_win' });
           return;
         }
 
@@ -3820,7 +3830,17 @@
         drawTraceIdx = Number(b.dataset.ti);
         renderDrawing(false);
         const ch = traceList[drawTraceIdx];
-        if (!['★', '♥'].includes(ch)) speakText(ch, { force: true });
+        if (!['★', '♥'].includes(ch)) {
+          let stampClip;
+          if (/^[0-9]$/.test(ch)) stampClip = `num_${ch}`;
+          else {
+            const hiIdx = LETTERS_HI.findIndex(x => x.char === ch);
+            const enIdx = LETTERS_EN.findIndex(x => x.char === ch);
+            if (hiIdx >= 0) stampClip = `letter_hi_${hiIdx}`;
+            else if (enIdx >= 0) stampClip = `letter_en_${enIdx}`;
+          }
+          speakText(ch, { force: true, clipKey: stampClip });
+        }
       }));
       main.querySelectorAll('.dcol-btn').forEach(b => b.addEventListener('click', () => {
         playTone('tap');
