@@ -211,7 +211,7 @@
   <!-- Celebration Confetti Canvas -->
   <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[60]"></canvas>
 
-  <div id="appShell" class="relative z-10 max-w-3xl mx-auto px-2.5 sm:px-6 py-2.5 sm:py-4 pb-8 space-y-2.5 sm:space-y-4">
+  <div id="appShell" class="relative z-10 max-w-3xl mx-auto px-2.5 sm:px-6 py-2.5 sm:py-4 pb-20 space-y-2.5 sm:space-y-4 overflow-x-hidden">
     <!-- Top Header -->
     <header class="bg-gradient-to-r from-amber-50 via-white to-sky-50 border-2 border-amber-300 shadow-sm rounded-2xl px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -457,7 +457,7 @@
       <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h2 id="studioTitle" class="text-base sm:text-lg font-extrabold truncate">🎙️ असली आवाज़ स्टूडियो</h2>
-          <p id="studioSub" class="text-xs text-[var(--muted-foreground)] truncate">अपनी खुद की आवाज़ रिकॉर्ड करें या MP3/WAV फ़ाइल जोड़ें — 100% मुफ़्त और बिना रोबोटिक आवाज़!</p>
+          <p id="studioSub" class="text-xs text-[var(--muted-foreground)] leading-snug">अपनी खुद की आवाज़ रिकॉर्ड करें या MP3/WAV फ़ाइल जोड़ें — 100% मुफ़्त और बिना रोबोटिक आवाज़!</p>
         </div>
         <button id="closeStudioBtn" type="button" class="tap-btn w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] font-bold shrink-0">✕</button>
       </div>
@@ -3587,7 +3587,7 @@
               memoryCards[i2].flipped = false;
               memoryFlipped = [];
               memoryLocked = false;
-              renderMemory(false, false);
+              if (currentTab === 'memory') renderMemory(false, false);
             }, 800);
           }
         }
@@ -4502,6 +4502,7 @@
       else if (currentTab === 'stickers') renderStickers(false);
       else if (currentTab === 'drawing') renderDrawing(false);
       else if (currentTab === 'animals') renderAnimals(false);
+      else if (currentTab === 'odd') renderOddGame(false);
     });
 
     document.getElementById('soundToggle').addEventListener('click', () => {
@@ -4847,20 +4848,20 @@
       }
 
       box.innerHTML = `
-        <div class="min-h-[100dvh] w-full max-w-xl mx-auto flex flex-col justify-between px-4 py-5 sm:py-8">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              ${[0, 1, 2, 3].map(i => `<span class="h-3 rounded-full transition-all ${i === obStep ? 'w-9 bg-purple-600' : i < obStep ? 'w-3 bg-emerald-500' : 'w-3 bg-white/80 border border-slate-300'}"></span>`).join('')}
+        <div class="min-h-[100dvh] w-full max-w-xl mx-auto flex flex-col justify-between px-4 py-5 sm:py-8 overflow-x-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              ${[0, 1, 2, 3].map(i => `<span class="h-3 rounded-full transition-all ${i === obStep ? 'w-8 bg-purple-600' : i < obStep ? 'w-3 bg-emerald-500' : 'w-3 bg-white/80 border border-slate-300'}"></span>`).join('')}
             </div>
-            <div class="flex items-center gap-2">
-              <button id="obSpeakBtn" type="button" class="speak-ui-btn tap-btn px-3 py-1.5 rounded-xl bg-amber-400 text-amber-950 border-b-2 border-amber-600 text-xs font-extrabold shadow-sm">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="obSpeakBtn" type="button" class="speak-ui-btn tap-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 text-amber-950 border-b-2 border-amber-600 text-xs font-extrabold shadow-sm">
                 ${t('speakBtn')}
               </button>
-              <button id="obVoiceBtn" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-white border-b-2 border-emerald-700 text-xs font-extrabold shadow-sm flex items-center gap-1">
+              <button id="obVoiceBtn" type="button" class="tap-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500 text-white border-b-2 border-emerald-700 text-xs font-extrabold shadow-sm flex items-center gap-1">
                 <span>🎙️</span>
                 <span>${hi ? 'अपनी आवाज़' : 'Add Voice'}</span>
               </button>
-              <button id="obLangBtn" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-violet-600 text-white border-b-2 border-violet-800 text-xs font-extrabold shadow-sm">
+              <button id="obLangBtn" type="button" class="tap-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-violet-600 text-white border-b-2 border-violet-800 text-xs font-extrabold shadow-sm">
                 ${hi ? 'EN' : 'हिंदी'}
               </button>
             </div>
@@ -5022,13 +5023,6 @@
     }
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
-      });
-    }
-  </script>
-</body>
-</html>
-ner('load', () => {
         navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
       });
     }
