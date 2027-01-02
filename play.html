@@ -1821,7 +1821,7 @@
       const b = document.createElement('button');
       b.id = 'audioUnlockBanner';
       b.type = 'button';
-      b.className = 'fixed bottom-14 left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-full bg-amber-400 text-amber-950 border-2 border-amber-600 shadow-xl font-extrabold text-xs sm:text-sm animate-bounce flex items-center gap-2 whitespace-nowrap';
+      b.className = 'fixed bottom-14 inset-x-4 mx-auto w-fit max-w-[calc(100vw-2rem)] z-[90] px-4 py-2.5 rounded-full bg-amber-400 text-amber-950 border-2 border-amber-600 shadow-xl font-extrabold text-xs sm:text-sm animate-bounce flex items-center justify-center gap-2 text-center';
       b.textContent = state.lang === 'hi' ? '🔊 आवाज़ सुनने के लिए स्क्रीन पर कहीं भी टैप करें' : '🔊 Tap anywhere to hear Nanha Guru';
       document.body.appendChild(b);
     }
