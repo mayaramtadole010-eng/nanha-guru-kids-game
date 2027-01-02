@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nanha-guru-v3';
+const CACHE_NAME = 'nanha-guru-v4';
 const AUDIO_FILES = [
   'master_welcome', 'master_question', 'master_win', 'master_retry', 'master_hattrick', 'master_goal', 'master_sleep',
   'ob_q_age', 'ob_q_fav', 'ob_q_puzzle',
@@ -20,6 +20,7 @@ const AUDIO_FILES = [
 const CORE_ASSETS = [
   './',
   './index.html',
+  './play.html',
   './manifest.json',
   './icon.svg',
   ...AUDIO_FILES.map(id => `./audio/${id}.mp3`)
