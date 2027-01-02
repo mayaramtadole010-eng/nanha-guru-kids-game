@@ -5120,60 +5120,70 @@
       c.height = 1080;
       const ctx = c.getContext('2d');
 
+      // Modern vibrant Indigo -> Purple -> Teal social card gradient (distinct from Gold Certificate)
       const bg = ctx.createLinearGradient(0, 0, 1080, 1080);
-      bg.addColorStop(0, '#fef9c3');
-      bg.addColorStop(0.55, '#fde68a');
-      bg.addColorStop(1, '#fed7aa');
+      bg.addColorStop(0, '#312e81');
+      bg.addColorStop(0.5, '#6d28d9');
+      bg.addColorStop(1, '#0f766e');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 1080, 1080);
 
-      drawRoundedBox(ctx, 36, 36, 1008, 1008, 42, null, '#d97706', 10);
-      drawRoundedBox(ctx, 56, 56, 968, 968, 34, 'rgba(255,255,255,0.55)', '#f59e0b', 3);
+      // Decorative soft circles
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.beginPath(); ctx.arc(140, 150, 160, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(960, 920, 210, 0, Math.PI * 2); ctx.fill();
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#78350f';
-      ctx.font = 'bold 44px "Noto Sans Devanagari", system-ui, sans-serif';
-      ctx.fillText(hi ? '🦉 नन्हा गुरु — आज की प्रोग्रेस रिपोर्ट' : '🦉 Nanha Guru — Progress Card', 540, 134);
+      drawRoundedBox(ctx, 270, 56, 540, 58, 29, 'rgba(255,255,255,0.18)', 'rgba(255,255,255,0.45)', 2);
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 28px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? '🦉 नन्हा गुरु • आज का प्रोग्रेस कार्ड' : '🦉 Nanha Guru • Daily Progress Card', 540, 95);
 
+      // Hero White Card for Child & Rank
       const childName = state.childName || (hi ? 'नन्हा दोस्त' : 'Little Friend');
       const rank = getRankInfo(state.stars);
-      drawRoundedBox(ctx, 130, 175, 820, 170, 32, '#ffffff', '#f59e0b', 5);
-      ctx.fillStyle = '#92400e';
-      ctx.font = 'bold 58px "Noto Sans Devanagari", system-ui, sans-serif';
-      ctx.fillText(`${state.childAvatar || '🦁'} ${childName}`, 540, 250);
-      ctx.fillStyle = '#065f46';
-      ctx.font = 'bold 32px "Noto Sans Devanagari", system-ui, sans-serif';
-      ctx.fillText(`${rank.icon} ${hi ? 'रैंक: ' + rank.hi : 'Rank: ' + rank.en}`, 540, 312);
+      drawRoundedBox(ctx, 84, 146, 912, 210, 38, '#ffffff', '#c4b5fd', 4);
+      ctx.fillStyle = '#312e81';
+      ctx.font = 'bold 62px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(`${state.childAvatar || '🦁'} ${childName}`, 540, 232);
 
+      drawRoundedBox(ctx, 240, 266, 600, 62, 31, '#ecfdf5', '#10b981', 3);
+      ctx.fillStyle = '#065f46';
+      ctx.font = 'bold 30px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(`${rank.icon} ${hi ? rank.hi : rank.en} • ${state.stars} ⭐`, 540, 308);
+
+      // 4 Vibrant Data Tiles
       const td = ensureTodayProgress();
       const acc = td.questions > 0 ? Math.round((td.correct / td.questions) * 100) : 100;
+      const bestSub = getBestSubjectLabel(hi);
       const cards = [
         [hi ? '⭐ आज जीते तारे' : '⭐ Stars Today', `${td.stars} ⭐`, '#fef3c7', '#b45309'],
-        [hi ? '🎯 सही सटीकता' : '🎯 Accuracy', `${acc}%`, '#d1fae5', '#065f46'],
-        [hi ? '🔥 लगातार स्ट्रीक' : '🔥 Day Streak', `${streakData.count} ${hi ? 'दिन' : 'Days'}`, '#fee2e2', '#991b1b'],
-        [hi ? '🏆 कुल तारे व कहानियाँ' : '🏆 Total & Stories', `${state.stars} ⭐ • ${state.completedStories.length}/8 📖`, '#e0f2fe', '#075985']
+        [hi ? '🎯 आज की सटीकता' : '🎯 Accuracy', `${acc}% (${td.questions} Q)`, '#d1fae5', '#065f46'],
+        [hi ? '🔥 लगातार स्ट्रीक' : '🔥 Day Streak', `${streakData.count} ${hi ? 'दिन' : 'Days'}`, '#ffe4e6', '#be123c'],
+        [hi ? '🏆 सबसे तेज़ विषय' : '🏆 Top Subject', bestSub, '#e0e7ff', '#3730a3']
       ];
       cards.forEach(([lbl, val, fill, col], idx) => {
         const colIdx = idx % 2;
         const rowIdx = Math.floor(idx / 2);
-        const x = 100 + colIdx * 455;
-        const y = 395 + rowIdx * 215;
-        drawRoundedBox(ctx, x, y, 425, 185, 28, fill, '#f59e0b', 3);
-        ctx.fillStyle = '#451a03';
-        ctx.font = 'bold 28px "Noto Sans Devanagari", system-ui, sans-serif';
-        ctx.fillText(lbl, x + 212, y + 66);
+        const x = 84 + colIdx * 472;
+        const y = 392 + rowIdx * 212;
+        drawRoundedBox(ctx, x, y, 440, 184, 30, fill, 'rgba(255,255,255,0.75)', 3);
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 26px "Noto Sans Devanagari", system-ui, sans-serif';
+        ctx.fillText(lbl, x + 220, y + 64);
         ctx.fillStyle = col;
-        ctx.font = 'bold 42px "Noto Sans Devanagari", system-ui, sans-serif';
-        ctx.fillText(val, x + 212, y + 136);
+        ctx.font = 'bold 38px "Noto Sans Devanagari", system-ui, sans-serif';
+        ctx.fillText(val, x + 220, y + 132);
       });
 
-      drawRoundedBox(ctx, 100, 845, 880, 120, 26, '#78350f', '#451a03', 3);
-      ctx.fillStyle = '#fef3c7';
-      ctx.font = 'bold 28px "Noto Sans Devanagari", system-ui, sans-serif';
-      ctx.fillText(hi ? '100% मुफ़्त • विज्ञापन-मुक्त • बच्चों के लिए सुरक्षित' : '100% Free • Ad-Free • Safe for Kids', 540, 895);
-      ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 24px monospace';
-      ctx.fillText('mayaramtadole010-eng.github.io/nanha-guru-kids-game/', 540, 938);
+      // Bottom Bright Green WhatsApp-style CTA Strip
+      drawRoundedBox(ctx, 84, 842, 912, 148, 32, '#10b981', '#a7f3d0', 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 32px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? '🎮 100% मुफ़्त और विज्ञापन-मुक्त बच्चों का गेम' : '🎮 100% Free & Ad-Free Kids Learning Game', 540, 900);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 25px monospace';
+      ctx.fillText('mayaramtadole010-eng.github.io/nanha-guru-kids-game/', 540, 952);
 
       return c.toDataURL('image/png');
     }
