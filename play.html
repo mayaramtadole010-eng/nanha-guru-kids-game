@@ -4477,7 +4477,7 @@
         main.querySelectorAll('.animal-tile').forEach(b => b.addEventListener('click', () => {
           selectedAnimalId = b.dataset.aid;
           const a = pool.find(x => x.id === selectedAnimalId);
-          playAnimalSynth(selectedAnimalId);
+          playTone('pop');
           renderAnimals(false, false);
           if (a) speakText(state.lang === 'hi' ? a.callHi : a.callEn, { force: true, clipKey: `animal_call_${a.id}` });
         }));
@@ -4537,7 +4537,6 @@
       });
 
       document.getElementById('animalSpeakBtn').addEventListener('click', () => {
-        playAnimalSynth(q.target.id);
         toggleAudioSequence(animalSeq, prompt, { clipKey: 'animals_q', mood: 'master_question' });
       });
       main.querySelectorAll('.am-btn').forEach(b => b.addEventListener('click', () => {
@@ -4554,7 +4553,6 @@
           state.gamesWon += 1;
           trackAnswerProgress('animals', true, 1);
           recordWin();
-          playAnimalSynth(q.target.id);
           playTone('success');
           launchConfetti(45);
           showFeedback(t('animalsWin'), 'good');
@@ -4576,7 +4574,6 @@
         renderAnimals(true, true);
       });
       if (autoSpeak && state.autoRead && !animalQuizAnswered) {
-        playAnimalSynth(q.target.id);
         if (state.lang === 'hi' || state.onlyRealVoice) playAudioSequence(animalSeq);
         else speakText(prompt, { clipKey: 'animals_q', mood: 'master_question' });
       }
