@@ -1314,6 +1314,7 @@
       storiesDone: 0,
       gamesWon: 0,
       completedStories: [],
+      completedScience: [],
       unlockedStickers: [],
       childName: '',
       childAvatar: '🦁',
@@ -1328,6 +1329,7 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       state = { ...defaultState, ...saved };
       if (!Array.isArray(state.completedStories)) state.completedStories = [];
+      if (!Array.isArray(state.completedScience)) state.completedScience = [];
       if (!Array.isArray(state.unlockedStickers)) state.unlockedStickers = [];
     } catch (_) {}
 
@@ -1488,6 +1490,8 @@
       let bonusGiven = false;
       if (comboStreak > 0 && comboStreak % 3 === 0) {
         state.stars += 2;
+        ensureTodayProgress().stars += 2;
+        progressData.totals.stars += 2;
         bonusGiven = true;
         setTimeout(() => {
           showFeedback(t('hattrickMsg'), 'good');
@@ -1498,6 +1502,8 @@
       if (!dailyGoal.claimed && dailyGoal.count >= DAILY_TARGET) {
         dailyGoal.claimed = true;
         state.stars += 5;
+        ensureTodayProgress().stars += 5;
+        progressData.totals.stars += 5;
         setTimeout(() => {
           playTone('bigwin');
           launchConfetti(90);
@@ -1505,6 +1511,7 @@
           speakText(t('dailyGoalDone'), { clipKey: 'daily_goal' });
         }, bonusGiven ? 3800 : 1950);
       }
+      saveProgress();
       saveDailyGoal();
       saveState();
     }
@@ -2626,6 +2633,9 @@
           streakData.giftDate = getTodayStr();
           saveStreak();
           state.stars += giftBonus;
+          ensureTodayProgress().stars += giftBonus;
+          progressData.totals.stars += giftBonus;
+          saveProgress();
           saveState();
           playTone('bigwin');
           launchConfetti(65);
@@ -3502,6 +3512,7 @@
         const ctx = cvs.getContext('2d');
         let drawing = false;
         let hasInk = false;
+        let traceLocked = false;
         const getPt = e => {
           const r = cvs.getBoundingClientRect();
           const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -3530,7 +3541,8 @@
         const endDraw = () => { drawing = false; };
         cvs.addEventListener('pointerdown', startDraw);
         cvs.addEventListener('pointermove', moveDraw);
-        window.addEventListener('pointerup', endDraw);
+        cvs.addEventListener('pointerup', endDraw);
+        cvs.addEventListener('pointercancel', endDraw);
 
         document.getElementById('ltClearBtn').addEventListener('click', () => {
           playTone('tap');
@@ -3548,11 +3560,13 @@
           renderLetters(true);
         });
         document.getElementById('ltDoneBtn').addEventListener('click', () => {
+          if (traceLocked) return;
           if (!hasInk) {
             playTone('wrong');
             showFeedback(hi ? 'पहले उंगली से अक्षर के ऊपर लिखो दोस्त! ✍️' : 'Trace over the letter first! ✍️', 'warn');
             return;
           }
+          traceLocked = true;
           state.stars += 1;
           state.gamesWon += 1;
           trackAnswerProgress('letters', true, 1, hi ? { letterHi: cur.char } : { letterEn: cur.char });
@@ -4231,6 +4245,9 @@
         }
         state.stars += 1;
         state.gamesWon += 1;
+        ensureTodayProgress().stars += 1;
+        progressData.totals.stars += 1;
+        saveProgress();
         recordWin();
         playTone('bigwin');
         launchConfetti(60);
@@ -5124,10 +5141,13 @@
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(TIMER_KEY);
         localStorage.removeItem(DAILY_KEY);
+        localStorage.removeItem(PROGRESS_KEY);
       } catch (_) {}
       state = { ...defaultState };
+      progressData = defaultProgress();
       dailyGoal = { date: getTodayStr(), count: 0, claimed: false };
       comboStreak = 0;
+      welcomeSpokenThisSession = false;
       elapsedSecs = 0;
       sciStep = 0;
       activeStoryId = null;
@@ -5137,6 +5157,7 @@
       letterQuiz = null;
       shapeQuiz = null;
       animalQuiz = null;
+      oddProblem = null;
       memoryCards = [];
       saveState();
       updateTimerUI();
@@ -5148,6 +5169,14 @@
 
     document.getElementById('resetProgressBtn').addEventListener('click', () => {
       stopSpeech();
+      try {
+        localStorage.removeItem(PROGRESS_KEY);
+        localStorage.removeItem(DAILY_KEY);
+      } catch (_) {}
+      progressData = defaultProgress();
+      dailyGoal = { date: getTodayStr(), count: 0, claimed: false };
+      comboStreak = 0;
+      welcomeSpokenThisSession = false;
       state = {
         ...defaultState,
         lang: state.lang,
@@ -5169,6 +5198,7 @@
       letterQuiz = null;
       shapeQuiz = null;
       animalQuiz = null;
+      oddProblem = null;
       memoryCards = [];
       saveState();
       updateTimerUI();
