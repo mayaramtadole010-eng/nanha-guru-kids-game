@@ -1152,6 +1152,35 @@
       try { localStorage.setItem(DAILY_KEY, JSON.stringify(dailyGoal)); } catch (_) {}
     }
 
+    const STREAK_KEY = 'nanha_guru_streak_v1';
+    function getYesterdayStr() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function loadStreak() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
+        const today = getTodayStr();
+        const yest = getYesterdayStr();
+        if (s.lastDate === today && Number.isFinite(s.count)) {
+          return { count: Math.max(1, s.count), lastDate: today, giftDate: s.giftDate || '' };
+        }
+        if (s.lastDate === yest && Number.isFinite(s.count)) {
+          const next = { count: Math.max(1, s.count) + 1, lastDate: today, giftDate: s.giftDate || '' };
+          localStorage.setItem(STREAK_KEY, JSON.stringify(next));
+          return next;
+        }
+      } catch (_) {}
+      const init = { count: 1, lastDate: getTodayStr(), giftDate: '' };
+      try { localStorage.setItem(STREAK_KEY, JSON.stringify(init)); } catch (_) {}
+      return init;
+    }
+    function saveStreak() {
+      try { localStorage.setItem(STREAK_KEY, JSON.stringify(streakData)); } catch (_) {}
+    }
+    let streakData = loadStreak();
+
     let dailyGoal = loadDailyGoal();
     let comboStreak = 0;
 
@@ -2058,6 +2087,7 @@
           stickers: `🏆 ${t('tabStickers')}`,
           drawing: `✏️ ${t('tabDrawing')}`,
           animals: `🦁 ${t('tabAnimals')}`,
+          odd: state.lang === 'hi' ? '🧩 अलग क्या है?' : '🧩 Odd One Out',
         };
         if (titleEl) titleEl.textContent = map[currentTab] || '';
       }
@@ -2080,11 +2110,13 @@
       else if (tab === 'stickers') renderStickers(true);
       else if (tab === 'drawing') renderDrawing(true);
       else if (tab === 'animals') { if (animalsMode === 'quiz' && !animalQuiz) generateAnimalQuiz(); renderAnimals(true); }
+      else if (tab === 'odd') { if (!oddProblem) generateOddQuiz(); renderOddGame(true); }
     }
 
     // ---------- HOME VIEW ----------
     function renderHome(autoSpeak = false) {
       const main = document.getElementById('mainView');
+      const hi = state.lang === 'hi';
       const cards = [
         { go: 'math', icon: '🔢', title: t('cardMathTitle'), desc: t('cardMathDesc'), cardBg: 'bg-gradient-to-br from-amber-300 via-amber-400 to-orange-400 border-amber-600 text-amber-950', iconBg: 'bg-white/85', descCls: 'text-amber-950/80' },
         { go: 'science', icon: '🌱', title: t('cardSciTitle'), desc: t('cardSciDesc'), cardBg: 'bg-gradient-to-br from-emerald-300 via-emerald-400 to-teal-500 border-emerald-700 text-emerald-950', iconBg: 'bg-white/85', descCls: 'text-emerald-950/80' },
@@ -2094,10 +2126,14 @@
         { go: 'memory', icon: '🧠', title: t('cardMemoryTitle'), desc: t('cardMemoryDesc'), cardBg: 'bg-gradient-to-br from-cyan-300 via-teal-400 to-emerald-400 border-teal-700 text-teal-950', iconBg: 'bg-white/85', descCls: 'text-teal-950/80' },
         { go: 'drawing', icon: '✏️', title: t('cardDrawingTitle'), desc: t('cardDrawingDesc'), cardBg: 'bg-gradient-to-br from-orange-300 via-orange-400 to-rose-400 border-orange-700 text-orange-950', iconBg: 'bg-white/85', descCls: 'text-orange-950/80' },
         { go: 'animals', icon: '🦁', title: t('cardAnimalsTitle'), desc: t('cardAnimalsDesc'), cardBg: 'bg-gradient-to-br from-lime-300 via-lime-400 to-green-500 border-green-700 text-lime-950', iconBg: 'bg-white/85', descCls: 'text-lime-950/80' },
+        { go: 'odd', icon: '🧩', title: hi ? 'अलग क्या है?' : 'Odd One Out', desc: hi ? 'दिमागी पहेली खेलें' : 'Spot the odd one', cardBg: 'bg-gradient-to-br from-yellow-300 via-amber-300 to-lime-400 border-amber-600 text-amber-950', iconBg: 'bg-white/85', descCls: 'text-amber-950/80' },
       ];
 
       const goalDone = Math.min(DAILY_TARGET, dailyGoal.count);
       const goalPct = Math.round((goalDone / DAILY_TARGET) * 100);
+      const today = getTodayStr();
+      const giftClaimed = streakData.giftDate === today;
+      const giftBonus = streakData.count >= 5 ? 5 : streakData.count >= 3 ? 3 : 2;
 
       const greetText = state.childName
         ? (state.lang === 'hi' ? `नमस्ते ${escapeHtml(state.childName)}! 👋` : `Hello ${escapeHtml(state.childName)}! 👋`)
@@ -2108,8 +2144,13 @@
         <section class="space-y-3 sm:space-y-4 anim-pop">
           <div class="toy-card bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 border-2 border-purple-700 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
             <div class="space-y-1 min-w-0">
-              <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur-sm text-[11px] font-extrabold text-white">
-                <span>🎯</span> ${t('ageBadge')}: ${state.ageGroup} ${t('yrs')}
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur-sm text-[11px] font-extrabold text-white">
+                  <span>🎯</span> ${t('ageBadge')}: ${state.ageGroup} ${t('yrs')}
+                </div>
+                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-extrabold shadow-sm">
+                  <span>🔥</span> ${streakData.count} ${hi ? 'दिन स्ट्रीक' : 'Day Streak'}
+                </div>
               </div>
               <h2 class="text-lg sm:text-2xl font-extrabold leading-tight truncate drop-shadow-sm">${greetText}</h2>
               <p class="text-xs sm:text-sm text-white/90 font-semibold truncate">${t('welcomeSub')}</p>
@@ -2117,20 +2158,32 @@
             <div class="anim-float shrink-0 text-4xl sm:text-6xl select-none drop-shadow">${buddyIcon}</div>
           </div>
 
-          <!-- Daily Goal Progress Strip -->
-          <div class="bg-white/90 border-2 border-amber-300 rounded-2xl px-3.5 py-2.5 shadow-sm space-y-1.5">
-            <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
-              <span class="text-amber-950">${t('dailyGoalTitle')}</span>
-              <span class="tabular-nums ${dailyGoal.claimed ? 'text-emerald-600' : 'text-amber-700'}">
-                ${dailyGoal.claimed ? '✅ +5 ⭐' : `${goalDone} / ${DAILY_TARGET}`}
-              </span>
+          <!-- Daily Goal & Surprise Gift Strip -->
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2 bg-white/90 border-2 border-amber-300 rounded-2xl px-3.5 py-2.5 shadow-sm space-y-1.5">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+                <span class="text-amber-950">${t('dailyGoalTitle')}</span>
+                <span class="tabular-nums ${dailyGoal.claimed ? 'text-emerald-600' : 'text-amber-700'}">
+                  ${dailyGoal.claimed ? '✅ +5 ⭐' : `${goalDone} / ${DAILY_TARGET}`}
+                </span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-amber-100 border border-amber-200 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${dailyGoal.claimed ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'}" style="width:${goalPct}%"></div>
+              </div>
             </div>
-            <div class="w-full h-3 rounded-full bg-amber-100 border border-amber-200 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-500 ${dailyGoal.claimed ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'}" style="width:${goalPct}%"></div>
-            </div>
+
+            <button id="dailyGiftBtn" type="button" class="toy-card tap-btn rounded-2xl px-3.5 py-2.5 border-2 flex items-center justify-between gap-2 text-left ${giftClaimed ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-gradient-to-r from-pink-400 to-rose-500 border-rose-700 text-white'}">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-2xl ${giftClaimed ? '' : 'animate-bounce'}">${giftClaimed ? '✅' : '🎁'}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold truncate">${giftClaimed ? (hi ? 'आज का गिफ़्ट मिला!' : 'Gift Claimed!') : (hi ? 'सरप्राइज़ गिफ़्ट खोलो!' : 'Open Daily Gift!')}</div>
+                  <div class="text-[11px] font-bold opacity-90 truncate">${giftClaimed ? (hi ? 'कल फिर आना!' : 'Come back tomorrow!') : `+${giftBonus} ⭐ ${hi ? 'बोनस' : 'Bonus'}`}</div>
+                </div>
+              </div>
+            </button>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
             ${cards.map(c => `
               <button data-go="${c.go}" class="home-card toy-card tap-btn text-left ${c.cardBg} border-2 rounded-2xl sm:rounded-3xl p-3 sm:p-4 space-y-2 flex flex-col justify-between min-h-[122px] sm:min-h-[140px]">
                 <div class="space-y-1.5">
@@ -2178,6 +2231,26 @@
       main.querySelectorAll('.home-card').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.go));
       });
+      const giftBtn = document.getElementById('dailyGiftBtn');
+      if (giftBtn) {
+        giftBtn.addEventListener('click', () => {
+          if (streakData.giftDate === getTodayStr()) {
+            playTone('pop');
+            showFeedback(hi ? '🎁 आज का गिफ़्ट पहले ही मिल चुका है! कल फिर खेलना!' : '🎁 Daily gift already claimed today! See you tomorrow!', 'good');
+            return;
+          }
+          streakData.giftDate = getTodayStr();
+          saveStreak();
+          state.stars += giftBonus;
+          saveState();
+          playTone('bigwin');
+          launchConfetti(65);
+          const msg = hi ? `🎁 सरप्राइज़! तुम्हें +${giftBonus} बोनस तारे मिले! (${streakData.count} दिन की स्ट्रीक 🔥)` : `🎁 Surprise! You got +${giftBonus} bonus stars! (${streakData.count}-day streak 🔥)`;
+          showFeedback(msg, 'good');
+          speakText(msg, { force: true, mood: 'master_win' });
+          renderHome(false);
+        });
+      }
       if (autoSpeak && state.autoRead && state.onboarded) {
         speakText(t('welcomeTitle'), { clipKey: 'welcome', mood: 'master_welcome' });
       }
@@ -2205,6 +2278,10 @@
         a = easy ? (1 + Math.floor(Math.random() * 4)) : (2 + Math.floor(Math.random() * 6));
         b = easy ? (1 + Math.floor(Math.random() * 4)) : (2 + Math.floor(Math.random() * 6));
         ans = a + b;
+      } else if (mathMode === 'table') {
+        a = 2 + Math.floor(Math.random() * 4); // 2, 3, 4, 5
+        b = easy ? (1 + Math.floor(Math.random() * 5)) : (1 + Math.floor(Math.random() * 10));
+        ans = a * b;
       } else {
         a = easy ? (3 + Math.floor(Math.random() * 4)) : (6 + Math.floor(Math.random() * 6));
         b = easy ? (1 + Math.floor(Math.random() * (a - 1))) : (1 + Math.floor(Math.random() * (a - 2)));
@@ -2213,9 +2290,9 @@
 
       const opts = new Set([ans]);
       while (opts.size < 4) {
-        const delta = Math.floor(Math.random() * 5) - 2;
-        const cand = ans + (delta === 0 ? 3 : delta);
-        if (cand >= 0 && cand <= 20) opts.add(cand);
+        const delta = Math.floor(Math.random() * 7) - 3;
+        const cand = ans + (delta === 0 ? 4 : delta);
+        if (cand >= 1 && cand <= 50) opts.add(cand);
       }
       mathProblem = {
         mode: mathMode,
@@ -2236,6 +2313,11 @@
         return state.lang === 'hi'
           ? `${p.a} ${name} और ${p.b} ${name} मिलाकर कितने हुए?`
           : `What is ${p.a} ${name} plus ${p.b} ${name}?`;
+      }
+      if (p.mode === 'table') {
+        return state.lang === 'hi'
+          ? `पहाड़ा बताओ: ${p.a} × ${p.b} कितना होता है?`
+          : `Times table: What is ${p.a} × ${p.b}?`;
       }
       return state.lang === 'hi'
         ? `${p.a} ${name} में से ${p.b} निकाल दिए तो कितने बचे?`
@@ -2262,6 +2344,14 @@
             <div class="flex flex-wrap justify-center gap-1.5 px-3 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)]">${makeItems(p.b, false, p.a)}</div>
             <span class="text-3xl font-black text-[var(--muted-foreground)]">= ?</span>
           </div>`;
+      } else if (p.mode === 'table') {
+        visualHtml = `
+          <div class="flex flex-col items-center justify-center gap-2 py-2">
+            <div class="text-3xl sm:text-5xl font-black text-amber-600 tabular-nums">${p.a} × ${p.b} = ?</div>
+            <div class="text-xs sm:text-sm font-bold text-[var(--muted-foreground)]">
+              ${state.lang === 'hi' ? `${p.a} का पहाड़ा ${p.b} बार गिनो` : `${p.a} counted ${p.b} times`}
+            </div>
+          </div>`;
       } else {
         visualHtml = `
           <div class="flex flex-wrap items-center justify-center gap-2 py-2">
@@ -2281,6 +2371,7 @@
                 ['count', t('mathModeCount')],
                 ['add', t('mathModeAdd')],
                 ['sub', t('mathModeSub')],
+                ['table', state.lang === 'hi' ? '✖️ पहाड़े (2–5)' : '✖️ Tables (2–5)'],
               ].map(([m, lbl]) => `
                 <button data-mm="${m}" class="mm-btn tap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border ${mathMode === m ? 'bg-amber-500 text-white border-transparent' : 'bg-[var(--content)] border-[var(--border)]'}">
                   ${lbl}
@@ -3734,6 +3825,101 @@
       }
     }
 
+    // ---------- ODD ONE OUT PUZZLE MODULE ----------
+    const ODD_PUZZLES = [
+      { items: ['🍎', '🍌', '🥭', '🚗'], odd: '🚗', hi: 'बाक़ी सब फल हैं, कार गाड़ी है!', en: 'Others are fruits, car is a vehicle!' },
+      { items: ['🐶', '🐱', '🐄', '✈️'], odd: '✈️', hi: 'बाक़ी सब जानवर हैं, हवाई जहाज़ उड़ता है!', en: 'Others are animals, airplane flies!' },
+      { items: ['🌹', '🌻', '🌷', '🐟'], odd: '🐟', hi: 'बाक़ी सब फूल हैं, मछली पानी में रहती है!', en: 'Others are flowers, fish lives in water!' },
+      { items: ['☀️', '🌙', '⭐', '👟'], odd: '👟', hi: 'बाक़ी सब आसमान में होते हैं, जूता पहनते हैं!', en: 'Others are in the sky, shoe is worn!' },
+      { items: ['🚌', '🚂', '🚲', '🍉'], odd: '🍉', hi: 'बाक़ी सब गाड़ियाँ हैं, तरबूज़ फल है!', en: 'Others are vehicles, watermelon is a fruit!' },
+      { items: ['🐘', '🦁', '🦒', '🍦'], odd: '🍦', hi: 'बाक़ी सब जानवर हैं, आइसक्रीम खाने की है!', en: 'Others are animals, ice cream is food!' },
+      { items: ['✏️', '📚', '🎒', '🐸'], odd: '🐸', hi: 'बाक़ी सब स्कूल की चीज़ें हैं, मेंढक जानवर है!', en: 'Others are school items, frog is an animal!' },
+      { items: ['🦜', '🦆', '🦉', '🥕'], odd: '🥕', hi: 'बाक़ी सब पक्षी हैं, गाजर सब्ज़ी है!', en: 'Others are birds, carrot is a vegetable!' },
+    ];
+    let oddProblem = null;
+    let oddAnswered = false;
+
+    function generateOddQuiz() {
+      oddAnswered = false;
+      const p = ODD_PUZZLES[Math.floor(Math.random() * ODD_PUZZLES.length)];
+      oddProblem = { ...p, options: [...p.items].sort(() => Math.random() - 0.5) };
+    }
+
+    function renderOddGame(autoSpeak = false) {
+      if (!oddProblem) generateOddQuiz();
+      const q = oddProblem;
+      const hi = state.lang === 'hi';
+      const prompt = hi ? 'इनमें से सबसे अलग क्या है? पहचानो!' : 'Which one is the odd one out?';
+      const main = document.getElementById('mainView');
+
+      main.innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-5 anim-pop">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs sm:text-sm font-extrabold">
+              🧩 ${hi ? 'दिमागी पहेली' : 'Brain Puzzle'}
+            </span>
+            <button id="oddSpeakBtn" class="speak-ui-btn tap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[var(--content)] border border-[var(--border)]">
+              ${t('speakBtn')}
+            </button>
+          </div>
+
+          <h2 class="text-lg sm:text-2xl font-extrabold text-center py-1">${prompt}</h2>
+
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto">
+            ${q.options.map(em => `
+              <button data-odd="${em}" class="odd-opt tap-btn min-h-[116px] rounded-3xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-amber-400 text-6xl flex items-center justify-center">
+                ${em}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex justify-center">
+            <button id="oddNextBtn" class="${oddAnswered ? '' : 'hidden'} tap-btn px-6 py-3 rounded-2xl bg-emerald-500 text-white font-extrabold text-base">
+              ${t('nextBtn')}
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('oddSpeakBtn').addEventListener('click', () => {
+        toggleSpeak(prompt, { clipKey: 'odd_q', mood: 'master_question' });
+      });
+
+      main.querySelectorAll('.odd-opt').forEach(b => b.addEventListener('click', () => {
+        if (oddAnswered) return;
+        if (b.dataset.odd === q.odd) {
+          oddAnswered = true;
+          b.className = 'odd-opt tap-btn min-h-[116px] rounded-3xl border-2 border-emerald-500 bg-emerald-500/20 text-6xl flex items-center justify-center scale-105';
+          state.stars += 1;
+          state.gamesWon += 1;
+          recordWin();
+          playTone('success');
+          launchConfetti(45);
+          const winMsg = `${t('shapesWin')} ${q[state.lang]}`;
+          showFeedback(winMsg, 'good');
+          speakText(winMsg, { clipKey: 'shapes_win', mood: 'master_win' });
+          document.getElementById('oddNextBtn').classList.remove('hidden');
+        } else {
+          b.classList.add('anim-wiggle', 'border-rose-400');
+          setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-400'), 450);
+          playTone('wrong');
+          resetCombo();
+          showFeedback(t('shapesRetry'), 'warn');
+          speakText(t('shapesRetry'), { clipKey: 'shapes_retry', mood: 'master_retry' });
+        }
+      }));
+
+      document.getElementById('oddNextBtn').addEventListener('click', () => {
+        playTone('tap');
+        generateOddQuiz();
+        renderOddGame(true);
+      });
+
+      if (autoSpeak && state.autoRead && !oddAnswered) {
+        speakText(prompt, { clipKey: 'odd_q', mood: 'master_question' });
+      }
+    }
+
     // ---------- Screen Time Timer & Sleep Mode ----------
     function fmtTime(sec) {
       const m = Math.floor(sec / 60);
@@ -4433,7 +4619,7 @@
     applyStaticI18n();
     updateTimerUI();
     const startTab = new URLSearchParams(location.search).get('tab');
-    const validTabs = ['math', 'science', 'story', 'letters', 'shapes', 'memory', 'stickers', 'drawing', 'animals'];
+    const validTabs = ['math', 'science', 'story', 'letters', 'shapes', 'memory', 'stickers', 'drawing', 'animals', 'odd'];
     if (state.onboarded && startTab && validTabs.includes(startTab)) {
       switchTab(startTab);
     } else {

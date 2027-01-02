@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nanha-guru-v4';
+const CACHE_NAME = 'nanha-guru-v5';
 const AUDIO_FILES = [
   'master_welcome', 'master_question', 'master_win', 'master_retry', 'master_hattrick', 'master_goal', 'master_sleep',
   'ob_q_age', 'ob_q_fav', 'ob_q_puzzle',
