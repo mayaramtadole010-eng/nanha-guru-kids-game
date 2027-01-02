@@ -360,11 +360,18 @@
           <div id="reportMasteryBox" class="space-y-2 text-xs"></div>
         </div>
 
-        <!-- WhatsApp Share Report Button -->
-        <button id="shareReportBtn" type="button" class="tap-btn w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white border-b-2 border-green-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
-          <span>📤</span>
-          <span id="shareReportLbl">आज की सफलता WhatsApp पर शेयर करें</span>
-        </button>
+        <!-- Golden Monthly Certificate + WhatsApp HD Progress Card -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="openCertBtn" type="button" class="tap-btn w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-amber-950 border-b-2 border-amber-700 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm">
+            <span>🏆</span>
+            <span id="openCertLbl">सुनहरा सर्टिफिकेट (1 तारीख़)</span>
+          </button>
+          <button id="shareReportBtn" type="button" class="tap-btn w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white border-b-2 border-green-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm">
+            <span>📤</span>
+            <span id="shareReportLbl">WhatsApp प्रोग्रेस कार्ड भेजें</span>
+          </button>
+        </div>
+        <div id="certCountdownNote" class="text-[11px] font-bold text-amber-800 text-center bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5"></div>
 
         <!-- Overall Lifetime Stats -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
@@ -547,6 +554,28 @@
       <!-- Studio Footer Tip -->
       <div class="px-4 sm:px-5 py-2.5 border-t border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] shrink-0">
         💡 <span data-i18n="studioTip">टिप: रिकॉर्डिंग आपके ब्राउज़र में सुरक्षित रूप से सेव रहती है। आप फ़ोन के वॉइस रिकॉर्डर से बनी MP3/M4A/WAV फ़ाइल भी सीधे जोड़ सकते हैं।</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Golden Certificate & WhatsApp Progress Card Modal -->
+  <div id="certificateModal" class="hidden fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[var(--card)] border-2 border-amber-400 rounded-3xl max-w-xl w-full p-4 sm:p-5 space-y-3 anim-pop shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="certModalTitle" class="text-base sm:text-lg font-extrabold text-amber-950">🏆 सुनहरा मासिक सर्टिफिकेट</h2>
+        <button id="closeCertModal" type="button" class="tap-btn w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] font-bold shrink-0">✕</button>
+      </div>
+      <p id="certModalSub" class="text-xs font-semibold text-amber-800"></p>
+      <div class="rounded-2xl overflow-hidden border-2 border-amber-300 bg-amber-50 shadow-inner">
+        <img id="certPreviewImg" alt="Certificate Preview" class="w-full h-auto block" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        <button id="downloadCertBtn" type="button" class="tap-btn w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-amber-950 border-b-2 border-orange-700 font-extrabold text-xs sm:text-sm">
+          ⬇ HD फोटो डाउनलोड करें (PNG)
+        </button>
+        <button id="shareCertBtn" type="button" class="tap-btn w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white border-b-2 border-green-800 font-extrabold text-xs sm:text-sm">
+          📤 WhatsApp पर शेयर करें
+        </button>
       </div>
     </div>
   </div>
@@ -1351,11 +1380,31 @@
       } catch (_) {}
       return 0;
     }
+    function getRankInfo(stars = 0) {
+      const s = Number(stars) || 0;
+      const tiers = [
+        { min: 0, max: 10, icon: '🌱', hi: 'नन्हा सितारा', en: 'Little Star', nextMin: 11, nextIcon: '🐣' },
+        { min: 11, max: 25, icon: '🐣', hi: 'चतुर दोस्त', en: 'Clever Friend', nextMin: 26, nextIcon: '🦊' },
+        { min: 26, max: 50, icon: '🦊', hi: 'होशियार गुरु', en: 'Smart Guru', nextMin: 51, nextIcon: '🦁' },
+        { min: 51, max: 100, icon: '🦁', hi: 'सुपर चैंपियन', en: 'Super Champion', nextMin: 101, nextIcon: '👑' },
+        { min: 101, max: Infinity, icon: '👑', hi: 'नन्हा महा-गुरु', en: 'Little Maha-Guru', nextMin: null, nextIcon: null }
+      ];
+      const cur = tiers.find(t => s >= t.min && s <= t.max) || tiers[0];
+      const need = cur.nextMin ? Math.max(0, cur.nextMin - s) : 0;
+      const span = cur.nextMin ? (cur.nextMin - cur.min) : 1;
+      const pct = cur.nextMin ? Math.min(100, Math.round(((s - cur.min) / span) * 100)) : 100;
+      return { ...cur, need, pct };
+    }
+    function getMonthKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
     const PROGRESS_KEY = 'nanha_guru_progress_v1';
     function defaultProgress() {
       return {
         totals: { stars: 0, questions: 0, correct: 0 },
         daily: {},
+        monthly: {},
+        unlockedCerts: [],
         lettersHi: {},
         lettersEn: {},
         modules: {
@@ -1377,6 +1426,8 @@
         return {
           totals: { ...def.totals, ...(p.totals || {}) },
           daily: p.daily && typeof p.daily === 'object' ? p.daily : {},
+          monthly: p.monthly && typeof p.monthly === 'object' ? p.monthly : {},
+          unlockedCerts: Array.isArray(p.unlockedCerts) ? p.unlockedCerts : [],
           lettersHi: p.lettersHi && typeof p.lettersHi === 'object' ? p.lettersHi : {},
           lettersEn: p.lettersEn && typeof p.lettersEn === 'object' ? p.lettersEn : {},
           modules: { ...def.modules, ...(p.modules || {}) }
@@ -1387,11 +1438,19 @@
     function saveProgress() {
       try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressData)); } catch (_) {}
     }
+    function ensureMonthProgress(mk = getMonthKey()) {
+      if (!progressData.monthly) progressData.monthly = {};
+      if (!progressData.monthly[mk]) {
+        progressData.monthly[mk] = { stars: 0, questions: 0, correct: 0 };
+      }
+      return progressData.monthly[mk];
+    }
     function ensureTodayProgress() {
       const today = getTodayStr();
       if (!progressData.daily[today]) {
         progressData.daily[today] = { stars: 0, questions: 0, correct: 0, playSeconds: 0 };
       }
+      ensureMonthProgress(today.slice(0, 7));
       // Keep only last 14 days to stay lightweight
       const keys = Object.keys(progressData.daily).sort();
       if (keys.length > 14) {
@@ -1399,17 +1458,26 @@
       }
       return progressData.daily[today];
     }
+    function addMonthlyStars(starsEarned) {
+      if (starsEarned > 0) {
+        ensureMonthProgress().stars += starsEarned;
+      }
+    }
     function trackAnswerProgress(mod, isRight, starsEarned = 0, extra = {}) {
       const td = ensureTodayProgress();
+      const mn = ensureMonthProgress();
       progressData.totals.questions += 1;
       td.questions += 1;
+      mn.questions += 1;
       if (isRight) {
         progressData.totals.correct += 1;
         td.correct += 1;
+        mn.correct += 1;
       }
       if (starsEarned > 0) {
         progressData.totals.stars += starsEarned;
         td.stars += starsEarned;
+        mn.stars += starsEarned;
       }
       if (mod) {
         if (!progressData.modules[mod]) progressData.modules[mod] = { right: 0, wrong: 0 };
@@ -2531,6 +2599,7 @@
         : t('welcomeTitle');
       const buddyIcon = state.childName ? state.childAvatar : '🚀';
 
+      const rank = getRankInfo(state.stars);
       main.innerHTML = `
         <section class="space-y-3 sm:space-y-4 anim-pop">
           <div class="toy-card bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 border-2 border-purple-700 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
@@ -2542,9 +2611,12 @@
                 <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-extrabold shadow-sm">
                   <span>🔥</span> ${streakData.count} ${hi ? 'दिन स्ट्रीक' : 'Day Streak'}
                 </div>
+                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-300 text-emerald-950 text-[11px] font-extrabold shadow-sm">
+                  <span>${rank.icon}</span> ${hi ? rank.hi : rank.en}
+                </div>
               </div>
               <h2 class="text-lg sm:text-2xl font-extrabold leading-tight truncate drop-shadow-sm">${greetText}</h2>
-              <p class="text-xs sm:text-sm text-white/90 font-semibold truncate">${t('welcomeSub')}</p>
+              <p class="text-xs sm:text-sm text-white/90 font-semibold truncate">${rank.nextMin ? (hi ? `अगले रैंक (${rank.nextIcon}) के लिए ${rank.need} ⭐ और!` : `${rank.need} ⭐ more for ${rank.nextIcon}!`) : t('welcomeSub')}</p>
             </div>
             <div class="anim-float shrink-0 text-4xl sm:text-6xl select-none drop-shadow">${buddyIcon}</div>
           </div>
@@ -4787,11 +4859,12 @@
       const repAv = document.getElementById('reportAvatar');
       const repNm = document.getElementById('reportChildName');
       const repMeta = document.getElementById('reportChildMeta');
+      const rank = getRankInfo(state.stars);
       if (repAv) repAv.textContent = state.childAvatar || '🦁';
       if (repNm) repNm.textContent = state.childName || (hi ? 'नन्हा दोस्त' : 'Little Friend');
       if (repMeta) repMeta.textContent = hi
-        ? `उम्र: ${state.ageGroup} साल • ⭐ ${state.stars} तारे`
-        : `Age: ${state.ageGroup} yrs • ⭐ ${state.stars} stars`;
+        ? `उम्र: ${state.ageGroup} साल • ⭐ ${state.stars} तारे • ${rank.icon} ${rank.hi}`
+        : `Age: ${state.ageGroup} yrs • ⭐ ${state.stars} stars • ${rank.icon} ${rank.en}`;
 
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setTxt('reportTodayTitle', hi ? '📊 आज का सारांश' : '📊 Today’s Summary');
@@ -4801,7 +4874,17 @@
       setTxt('repTodayTimeLbl', hi ? 'खेलने का समय' : 'Play Time');
       setTxt('rep7DayTitle', hi ? '📅 पिछले 7 दिन की मेहनत' : '📅 Last 7 Days');
       setTxt('repMasteryTitle', hi ? '🎯 विषय और अक्षर की पकड़' : '🎯 Subject & Letter Mastery');
-      setTxt('shareReportLbl', hi ? 'आज की सफलता WhatsApp पर शेयर करें' : 'Share Today’s Progress on WhatsApp');
+      setTxt('openCertLbl', hi ? 'सुनहरा सर्टिफिकेट (1 तारीख़)' : 'Golden Certificate (1st)');
+      setTxt('shareReportLbl', hi ? 'WhatsApp प्रोग्रेस कार्ड भेजें' : 'Share WhatsApp Card');
+
+      const nowD = new Date();
+      const nextMonthD = new Date(nowD.getFullYear(), nowD.getMonth() + 1, 1);
+      const monthsHi = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+      const monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const unlockedCount = (progressData.unlockedCerts || []).length;
+      setTxt('certCountdownNote', hi
+        ? `⏳ अगला आधिकारिक सर्टिफिकेट: 1 ${monthsHi[nextMonthD.getMonth()]} को मिलेगा • अभी प्रीव्यू देखें (${unlockedCount} खुले)`
+        : `⏳ Next official certificate unlocks 1 ${monthsEn[nextMonthD.getMonth()]} • Preview anytime (${unlockedCount} unlocked)`);
 
       const acc = td.questions > 0 ? Math.round((td.correct / td.questions) * 100) : 0;
       const mins = Math.max(0, Math.round((td.playSeconds || 0) / 60));
@@ -4892,24 +4975,326 @@
       openOnboarding();
     });
 
-    const shareRepBtn = document.getElementById('shareReportBtn');
-    if (shareRepBtn) shareRepBtn.addEventListener('click', async () => {
-      playTone('pop');
+    function getBestSubjectLabel(hi) {
+      const labels = {
+        math: hi ? 'गणित का जादू' : 'Math Magic',
+        letters: hi ? 'अक्षर ज्ञान' : 'Letters & ABC',
+        shapes: hi ? 'रंग व आकार' : 'Shapes & Colors',
+        animals: hi ? 'जानवर पहचान' : 'Animal Sounds',
+        odd: hi ? 'दिमागी पहेली' : 'Odd One Out',
+        memory: hi ? 'मेमोरी गेम' : 'Memory Match'
+      };
+      let bestKey = 'math';
+      let bestScore = -1;
+      Object.entries(progressData.modules || {}).forEach(([k, st]) => {
+        if (!labels[k]) return;
+        const sc = (st.right || 0);
+        if (sc > bestScore) { bestScore = sc; bestKey = k; }
+      });
+      return labels[bestKey];
+    }
+
+    function drawRoundedBox(ctx, x, y, w, h, r, fill, stroke, lineW = 3) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineW; ctx.stroke(); }
+    }
+
+    function renderGoldenCertificateDataUrl(monthKey, statsObj) {
       const hi = state.lang === 'hi';
+      const c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 850;
+      const ctx = c.getContext('2d');
+
+      // Royal cream-gold gradient
+      const bg = ctx.createLinearGradient(0, 0, 1200, 850);
+      bg.addColorStop(0, '#fffdf4');
+      bg.addColorStop(0.5, '#fef3c7');
+      bg.addColorStop(1, '#fde68a');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 850);
+
+      // Ornate double gold borders
+      drawRoundedBox(ctx, 26, 26, 1148, 798, 28, null, '#b45309', 10);
+      drawRoundedBox(ctx, 44, 44, 1112, 762, 20, null, '#d97706', 4);
+
+      // Corner stars
+      ctx.font = '42px sans-serif';
+      ctx.textAlign = 'center';
+      [['78', '88', '✨'], ['1122', '88', '✨'], ['78', '786', '🌟'], ['1122', '786', '🌟']].forEach(([x, y, ch]) => {
+        ctx.fillText(ch, Number(x), Number(y));
+      });
+
+      // Top Crown + Title
+      ctx.font = '56px sans-serif';
+      ctx.fillText('👑🦉👑', 600, 118);
+
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 46px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? 'गौरव प्रमाण-पत्र • नन्हा गुरु' : 'CERTIFICATE OF EXCELLENCE', 600, 182);
+
+      const [yr, mo] = (monthKey || getMonthKey()).split('-');
+      const monthsHi = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+      const monthsEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const monthLabel = `${(hi ? monthsHi : monthsEn)[Math.max(0, Number(mo) - 1)]} ${yr}`;
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = 'bold 26px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? `मासिक सम्मान • ${monthLabel}` : `Monthly Achievement • ${monthLabel}`, 600, 224);
+
+      ctx.fillStyle = '#451a03';
+      ctx.font = '600 26px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? 'यह सुनहरा सम्मान गर्व के साथ दिया जाता है:' : 'This Golden Certificate is proudly presented to:', 600, 282);
+
+      // Child Name Banner
+      const childName = state.childName || (hi ? 'नन्हा दोस्त' : 'Little Friend');
+      const rank = getRankInfo(state.stars);
+      drawRoundedBox(ctx, 220, 308, 760, 108, 24, '#ffffff', '#f59e0b', 4);
+      ctx.fillStyle = '#92400e';
+      ctx.font = 'bold 54px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(`${state.childAvatar || '🦁'} ${childName}`, 600, 375);
+
+      // Rank pill
+      drawRoundedBox(ctx, 390, 434, 420, 48, 24, '#fef08a', '#ca8a04', 2);
+      ctx.fillStyle = '#713f12';
+      ctx.font = 'bold 24px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(`${rank.icon} ${hi ? 'रैंक: ' + rank.hi : 'Rank: ' + rank.en}`, 600, 466);
+
+      // 4 Achievement Boxes
+      const mStars = statsObj ? statsObj.stars : state.stars;
+      const mAcc = statsObj && statsObj.questions > 0 ? Math.round((statsObj.correct / statsObj.questions) * 100) : (progressData.totals.questions > 0 ? Math.round((progressData.totals.correct / progressData.totals.questions) * 100) : 100);
+      const sciCount = Array.isArray(state.completedScience) ? state.completedScience.length : 0;
+      const bestSub = getBestSubjectLabel(hi);
+      const boxes = [
+        [hi ? '⭐ जीते तारे' : '⭐ Stars Earned', `${mStars} ⭐`],
+        [hi ? '🎯 सही सटीकता' : '🎯 Accuracy', `${mAcc}%`],
+        [hi ? '📖 कहानियाँ / विज्ञान' : '📖 Stories / Sci', `${state.completedStories.length}/8 • ${sciCount}/2`],
+        [hi ? '🏆 सबसे मज़बूत' : '🏆 Top Subject', bestSub]
+      ];
+      boxes.forEach(([lbl, val], i) => {
+        const bx = 95 + i * 258;
+        drawRoundedBox(ctx, bx, 514, 238, 136, 20, 'rgba(255,255,255,0.92)', '#f59e0b', 3);
+        ctx.fillStyle = '#78350f';
+        ctx.font = 'bold 21px "Noto Sans Devanagari", system-ui, sans-serif';
+        ctx.fillText(lbl, bx + 119, 558);
+        ctx.fillStyle = '#b45309';
+        ctx.font = 'bold 30px "Noto Sans Devanagari", system-ui, sans-serif';
+        ctx.fillText(val, bx + 119, 616);
+      });
+
+      // Bottom Gold Seal & Signature
+      ctx.beginPath();
+      ctx.arc(210, 730, 56, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#b45309';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText('🦉 नन्हा', 210, 722);
+      ctx.fillText('गुरु मुहर', 210, 750);
+
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 22px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? '100% सुरक्षित व विज्ञापन-मुक्त शिक्षा' : '100% Safe & Ad-Free Learning', 600, 732);
+      ctx.font = '600 18px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(getTodayStr(), 600, 766);
+
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(850, 738);
+      ctx.lineTo(1090, 738);
+      ctx.stroke();
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 21px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? 'माता-पिता का आशीर्वाद ❤️' : 'Parents’ Blessing ❤️', 970, 770);
+
+      return c.toDataURL('image/png');
+    }
+
+    function renderWhatsAppCardDataUrl() {
+      const hi = state.lang === 'hi';
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1080;
+      const ctx = c.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1080);
+      bg.addColorStop(0, '#fef9c3');
+      bg.addColorStop(0.55, '#fde68a');
+      bg.addColorStop(1, '#fed7aa');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      drawRoundedBox(ctx, 36, 36, 1008, 1008, 42, null, '#d97706', 10);
+      drawRoundedBox(ctx, 56, 56, 968, 968, 34, 'rgba(255,255,255,0.55)', '#f59e0b', 3);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 44px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? '🦉 नन्हा गुरु — आज की प्रोग्रेस रिपोर्ट' : '🦉 Nanha Guru — Progress Card', 540, 134);
+
+      const childName = state.childName || (hi ? 'नन्हा दोस्त' : 'Little Friend');
+      const rank = getRankInfo(state.stars);
+      drawRoundedBox(ctx, 130, 175, 820, 170, 32, '#ffffff', '#f59e0b', 5);
+      ctx.fillStyle = '#92400e';
+      ctx.font = 'bold 58px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(`${state.childAvatar || '🦁'} ${childName}`, 540, 250);
+      ctx.fillStyle = '#065f46';
+      ctx.font = 'bold 32px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(`${rank.icon} ${hi ? 'रैंक: ' + rank.hi : 'Rank: ' + rank.en}`, 540, 312);
+
       const td = ensureTodayProgress();
       const acc = td.questions > 0 ? Math.round((td.correct / td.questions) * 100) : 100;
-      const msg = hi
-        ? `🦉 नन्हा गुरु रिपोर्ट: आज मेरे बच्चे ने ${td.stars} ⭐ तारे जीते और ${acc}% सही जवाब दिए! आप भी अपने बच्चों के लिए 100% सुरक्षित व विज्ञापन-मुक्त हिंदी लर्निंग गेम आज़माएँ: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`
-        : `🦉 Nanha Guru Report: My child earned ${td.stars} ⭐ stars today with ${acc}% accuracy! Try this 100% ad-free bilingual kids learning game: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`;
-      if (navigator.share) {
-        try { await navigator.share({ title: 'Nanha Guru', text: msg }); return; } catch (_) {}
+      const cards = [
+        [hi ? '⭐ आज जीते तारे' : '⭐ Stars Today', `${td.stars} ⭐`, '#fef3c7', '#b45309'],
+        [hi ? '🎯 सही सटीकता' : '🎯 Accuracy', `${acc}%`, '#d1fae5', '#065f46'],
+        [hi ? '🔥 लगातार स्ट्रीक' : '🔥 Day Streak', `${streakData.count} ${hi ? 'दिन' : 'Days'}`, '#fee2e2', '#991b1b'],
+        [hi ? '🏆 कुल तारे व कहानियाँ' : '🏆 Total & Stories', `${state.stars} ⭐ • ${state.completedStories.length}/8 📖`, '#e0f2fe', '#075985']
+      ];
+      cards.forEach(([lbl, val, fill, col], idx) => {
+        const colIdx = idx % 2;
+        const rowIdx = Math.floor(idx / 2);
+        const x = 100 + colIdx * 455;
+        const y = 395 + rowIdx * 215;
+        drawRoundedBox(ctx, x, y, 425, 185, 28, fill, '#f59e0b', 3);
+        ctx.fillStyle = '#451a03';
+        ctx.font = 'bold 28px "Noto Sans Devanagari", system-ui, sans-serif';
+        ctx.fillText(lbl, x + 212, y + 66);
+        ctx.fillStyle = col;
+        ctx.font = 'bold 42px "Noto Sans Devanagari", system-ui, sans-serif';
+        ctx.fillText(val, x + 212, y + 136);
+      });
+
+      drawRoundedBox(ctx, 100, 845, 880, 120, 26, '#78350f', '#451a03', 3);
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 28px "Noto Sans Devanagari", system-ui, sans-serif';
+      ctx.fillText(hi ? '100% मुफ़्त • विज्ञापन-मुक्त • बच्चों के लिए सुरक्षित' : '100% Free • Ad-Free • Safe for Kids', 540, 895);
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText('mayaramtadole010-eng.github.io/nanha-guru-kids-game/', 540, 938);
+
+      return c.toDataURL('image/png');
+    }
+
+    let currentModalDataUrl = '';
+    let currentModalFilename = 'nanha-guru-certificate.png';
+    let currentModalShareText = '';
+
+    function openCertOrCardModal(mode, customTitle, customSub, monthKey, statsObj) {
+      const hi = state.lang === 'hi';
+      const modal = document.getElementById('certificateModal');
+      const img = document.getElementById('certPreviewImg');
+      const titleEl = document.getElementById('certModalTitle');
+      const subEl = document.getElementById('certModalSub');
+      if (!modal || !img) return;
+
+      if (mode === 'cert') {
+        const mk = monthKey || getMonthKey();
+        currentModalDataUrl = renderGoldenCertificateDataUrl(mk, statsObj);
+        currentModalFilename = `nanha-guru-certificate-${mk}.png`;
+        currentModalShareText = hi
+          ? `🏆 नन्हा गुरु सुनहरा सर्टिफिकेट! मेरे बच्चे ने इस महीने शानदार पढ़ाई की। आप भी आज़माएँ: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`
+          : `🏆 Nanha Guru Golden Certificate! Play free & ad-free: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`;
+        titleEl.textContent = customTitle || (hi ? '🏆 सुनहरा मासिक सर्टिफिकेट' : '🏆 Golden Monthly Certificate');
+        subEl.textContent = customSub || (hi ? 'हर महीने की 1 तारीख़ को आधिकारिक सर्टिफिकेट खुलता है। आप इसे HD फोटो में डाउनलोड या शेयर कर सकते हैं!' : 'Official certificates unlock on the 1st of every month. Download or share anytime!');
+      } else {
+        currentModalDataUrl = renderWhatsAppCardDataUrl();
+        currentModalFilename = `nanha-guru-progress-${getTodayStr()}.png`;
+        const td = ensureTodayProgress();
+        const acc = td.questions > 0 ? Math.round((td.correct / td.questions) * 100) : 100;
+        currentModalShareText = hi
+          ? `🦉 नन्हा गुरु रिपोर्ट: आज मेरे बच्चे ने ${td.stars} ⭐ तारे जीते और ${acc}% सही जवाब दिए! आप भी खेलें: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`
+          : `🦉 Nanha Guru Report: My child earned ${td.stars} ⭐ stars today (${acc}% accuracy)! Play free: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`;
+        titleEl.textContent = hi ? '📤 WhatsApp प्रोग्रेस कार्ड' : '📤 WhatsApp Progress Card';
+        subEl.textContent = hi ? 'सीधे WhatsApp पर फोटो शेयर करें या HD कार्ड डाउनलोड करें!' : 'Share this HD card directly to WhatsApp or download PNG!';
       }
+      img.src = currentModalDataUrl;
+      modal.classList.remove('hidden');
+    }
+
+    function checkMonthlyCertificateUnlock() {
+      const now = new Date();
+      if (now.getDate() !== 1) return;
+      const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const prevKey = getMonthKey(prev);
+      const prevStats = progressData.monthly && progressData.monthly[prevKey];
+      if (!prevStats || (prevStats.stars <= 0 && prevStats.questions <= 0)) return;
+      if (!Array.isArray(progressData.unlockedCerts)) progressData.unlockedCerts = [];
+      if (progressData.unlockedCerts.some(c => c.monthKey === prevKey)) return;
+      progressData.unlockedCerts.push({ monthKey: prevKey, ...prevStats, unlockedAt: getTodayStr() });
+      saveProgress();
+      const hi = state.lang === 'hi';
+      launchConfetti(95);
+      playTone('bigwin');
+      openCertOrCardModal(
+        'cert',
+        hi ? '🎉 बधाई हो! नया मासिक सर्टिफिकेट खुला!' : '🎉 New Monthly Certificate Unlocked!',
+        hi ? `1 तारीख़ का सुनहरा सर्टिफिकेट तैयार है! नीचे से डाउनलोड या शेयर करें।` : `Your 1st-of-the-month Golden Certificate is ready!`,
+        prevKey,
+        prevStats
+      );
+    }
+
+    const openCertBtnEl = document.getElementById('openCertBtn');
+    if (openCertBtnEl) openCertBtnEl.addEventListener('click', () => {
+      playTone('pop');
+      const unlocked = progressData.unlockedCerts || [];
+      const latest = unlocked.length ? unlocked[unlocked.length - 1] : null;
+      if (latest) {
+        openCertOrCardModal('cert', null, null, latest.monthKey, latest);
+      } else {
+        openCertOrCardModal('cert', null, null, getMonthKey(), ensureMonthProgress());
+      }
+    });
+
+    const closeCertBtnEl = document.getElementById('closeCertModal');
+    if (closeCertBtnEl) closeCertBtnEl.addEventListener('click', () => {
+      document.getElementById('certificateModal').classList.add('hidden');
+    });
+
+    const downloadCertBtnEl = document.getElementById('downloadCertBtn');
+    if (downloadCertBtnEl) downloadCertBtnEl.addEventListener('click', () => {
+      if (!currentModalDataUrl) return;
+      playTone('success');
+      const a = document.createElement('a');
+      a.href = currentModalDataUrl;
+      a.download = currentModalFilename;
+      a.click();
+      showFeedback(state.lang === 'hi' ? '✅ HD फोटो डाउनलोड हो गई!' : '✅ HD card downloaded!', 'good');
+    });
+
+    const shareCertBtnEl = document.getElementById('shareCertBtn');
+    if (shareCertBtnEl) shareCertBtnEl.addEventListener('click', async () => {
+      if (!currentModalDataUrl) return;
+      playTone('pop');
+      const hi = state.lang === 'hi';
       try {
-        await navigator.clipboard.writeText(msg);
-        showFeedback(hi ? '📋 रिपोर्ट कॉपी हो गई! अब WhatsApp पर पेस्ट करके भेजें।' : '📋 Progress copied! Paste on WhatsApp to share.', 'good');
-      } catch (_) {
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-      }
+        const res = await fetch(currentModalDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], currentModalFilename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'Nanha Guru', text: currentModalShareText, files: [file] });
+          return;
+        }
+      } catch (_) {}
+      // Fallback: download image + copy text / open WhatsApp
+      const a = document.createElement('a');
+      a.href = currentModalDataUrl;
+      a.download = currentModalFilename;
+      a.click();
+      try { await navigator.clipboard.writeText(currentModalShareText); } catch (_) {}
+      showFeedback(hi ? '✅ कार्ड डाउनलोड और संदेश कॉपी हो गया! WhatsApp में भेजें।' : '✅ Card downloaded & message copied! Send on WhatsApp.', 'good');
+    });
+
+    const shareRepBtn = document.getElementById('shareReportBtn');
+    if (shareRepBtn) shareRepBtn.addEventListener('click', () => {
+      playTone('pop');
+      openCertOrCardModal('card');
     });
 
     function refreshParentDash() {
@@ -5507,6 +5892,7 @@
     }
     loadAllRealClips();
     trackAnonymousStats();
+    if (state.onboarded) checkMonthlyCertificateUnlock();
     if (!state.onboarded) {
       openOnboarding();
     }
