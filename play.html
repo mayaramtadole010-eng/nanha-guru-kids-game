@@ -308,6 +308,65 @@
 
       <!-- Unlocked Dashboard -->
       <div id="parentDashView" class="hidden space-y-4">
+        <!-- Child Profile Summary Card -->
+        <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-purple-50 border border-amber-300 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="reportAvatar" class="w-11 h-11 rounded-2xl bg-amber-200 border-2 border-amber-400 flex items-center justify-center text-2xl shrink-0">🦁</div>
+            <div class="min-w-0">
+              <div id="reportChildName" class="font-extrabold text-sm sm:text-base text-amber-950 truncate">नन्हा दोस्त</div>
+              <div id="reportChildMeta" class="text-[11px] font-bold text-amber-800">उम्र: 3–5 साल • ⭐ 0 तारे</div>
+            </div>
+          </div>
+          <button id="reportEditProfileBtn" type="button" class="tap-btn px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs shrink-0">
+            ✏️ बदलें
+          </button>
+        </div>
+
+        <!-- Today's 4 Summary Boxes -->
+        <div class="space-y-1.5">
+          <div id="reportTodayTitle" class="text-xs font-extrabold text-[var(--muted-foreground)] uppercase tracking-wide">📊 आज का सारांश</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-lg font-extrabold tabular-nums text-amber-700" id="repTodayStars">0 ⭐</div>
+              <div class="text-[11px] font-bold text-amber-900" id="repTodayStarsLbl">आज जीते तारे</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-sky-50 border border-sky-200">
+              <div class="text-lg font-extrabold tabular-nums text-sky-700" id="repTodayQ">0</div>
+              <div class="text-[11px] font-bold text-sky-900" id="repTodayQLbl">आज के सवाल</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-lg font-extrabold tabular-nums text-emerald-700" id="repTodayAcc">--%</div>
+              <div class="text-[11px] font-bold text-emerald-900" id="repTodayAccLbl">सही सटीकता</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-violet-50 border border-violet-200">
+              <div class="text-lg font-extrabold tabular-nums text-violet-700" id="repTodayTime">0m</div>
+              <div class="text-[11px] font-bold text-violet-900" id="repTodayTimeLbl">खेलने का समय</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Day Consistency Bar Chart -->
+        <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span id="rep7DayTitle">📅 पिछले 7 दिन की मेहनत</span>
+            <span id="rep7DayTotal" class="text-amber-700 tabular-nums">0 ⭐</span>
+          </div>
+          <div id="report7DayChart" class="grid grid-cols-7 gap-1.5 items-end h-24 pt-2"></div>
+        </div>
+
+        <!-- Subject & Letter Mastery -->
+        <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+          <div id="repMasteryTitle" class="text-xs font-extrabold">🎯 विषय और अक्षर की पकड़</div>
+          <div id="reportMasteryBox" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- WhatsApp Share Report Button -->
+        <button id="shareReportBtn" type="button" class="tap-btn w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white border-b-2 border-green-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+          <span>📤</span>
+          <span id="shareReportLbl">आज की सफलता WhatsApp पर शेयर करें</span>
+        </button>
+
+        <!-- Overall Lifetime Stats -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
           <div class="p-2.5 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
             <div class="text-lg font-extrabold tabular-nums" id="statMath">0</div>
@@ -1290,9 +1349,91 @@
       } catch (_) {}
       return 0;
     }
+    const PROGRESS_KEY = 'nanha_guru_progress_v1';
+    function defaultProgress() {
+      return {
+        totals: { stars: 0, questions: 0, correct: 0 },
+        daily: {},
+        lettersHi: {},
+        lettersEn: {},
+        modules: {
+          math: { right: 0, wrong: 0 },
+          letters: { right: 0, wrong: 0 },
+          shapes: { right: 0, wrong: 0 },
+          animals: { right: 0, wrong: 0 },
+          odd: { right: 0, wrong: 0 },
+          memory: { right: 0, wrong: 0 },
+          story: { right: 0, wrong: 0 },
+          science: { right: 0, wrong: 0 }
+        }
+      };
+    }
+    function loadProgress() {
+      const def = defaultProgress();
+      try {
+        const p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+        return {
+          totals: { ...def.totals, ...(p.totals || {}) },
+          daily: p.daily && typeof p.daily === 'object' ? p.daily : {},
+          lettersHi: p.lettersHi && typeof p.lettersHi === 'object' ? p.lettersHi : {},
+          lettersEn: p.lettersEn && typeof p.lettersEn === 'object' ? p.lettersEn : {},
+          modules: { ...def.modules, ...(p.modules || {}) }
+        };
+      } catch (_) { return def; }
+    }
+    let progressData = loadProgress();
+    function saveProgress() {
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressData)); } catch (_) {}
+    }
+    function ensureTodayProgress() {
+      const today = getTodayStr();
+      if (!progressData.daily[today]) {
+        progressData.daily[today] = { stars: 0, questions: 0, correct: 0, playSeconds: 0 };
+      }
+      // Keep only last 14 days to stay lightweight
+      const keys = Object.keys(progressData.daily).sort();
+      if (keys.length > 14) {
+        keys.slice(0, keys.length - 14).forEach(k => delete progressData.daily[k]);
+      }
+      return progressData.daily[today];
+    }
+    function trackAnswerProgress(mod, isRight, starsEarned = 0, extra = {}) {
+      const td = ensureTodayProgress();
+      progressData.totals.questions += 1;
+      td.questions += 1;
+      if (isRight) {
+        progressData.totals.correct += 1;
+        td.correct += 1;
+      }
+      if (starsEarned > 0) {
+        progressData.totals.stars += starsEarned;
+        td.stars += starsEarned;
+      }
+      if (mod) {
+        if (!progressData.modules[mod]) progressData.modules[mod] = { right: 0, wrong: 0 };
+        if (isRight) progressData.modules[mod].right += 1;
+        else progressData.modules[mod].wrong += 1;
+      }
+      if (extra.letterHi) {
+        if (!progressData.lettersHi[extra.letterHi]) progressData.lettersHi[extra.letterHi] = { right: 0, wrong: 0 };
+        if (isRight) progressData.lettersHi[extra.letterHi].right += 1;
+        else progressData.lettersHi[extra.letterHi].wrong += 1;
+      }
+      if (extra.letterEn) {
+        if (!progressData.lettersEn[extra.letterEn]) progressData.lettersEn[extra.letterEn] = { right: 0, wrong: 0 };
+        if (isRight) progressData.lettersEn[extra.letterEn].right += 1;
+        else progressData.lettersEn[extra.letterEn].wrong += 1;
+      }
+      saveProgress();
+    }
     function saveTodayElapsed(secs) {
       try { localStorage.setItem(TIMER_KEY, JSON.stringify({ date: getTodayStr(), secs })); } catch (_) {}
+      const td = ensureTodayProgress();
+      td.playSeconds = Math.max(td.playSeconds || 0, secs);
+      saveProgress();
     }
+    let welcomeSpokenThisSession = false;
+    let miniRoundCount = 0;
 
     const DAILY_KEY = 'nanha_guru_daily_v1';
     const DAILY_TARGET = 5;
@@ -2494,7 +2635,8 @@
           renderHome(false);
         });
       }
-      if (autoSpeak && state.autoRead && state.onboarded) {
+      if (autoSpeak && state.autoRead && state.onboarded && !welcomeSpokenThisSession) {
+        welcomeSpokenThisSession = true;
         speakText(t('welcomeTitle'), { clipKey: 'welcome', mood: 'master_welcome' });
       }
     }
@@ -2692,6 +2834,7 @@
           b.className = 'ans-btn tap-btn min-h-[78px] rounded-2xl p-2 border-2 border-emerald-500 bg-emerald-500 text-white flex flex-col items-center justify-center gap-1';
           state.stars += 1;
           state.mathSolved += 1;
+          trackAnswerProgress('math', true, 1);
           recordWin();
           playTone('success');
           launchConfetti(45);
@@ -2705,6 +2848,7 @@
           setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-400'), 450);
           playTone('wrong');
           resetCombo();
+          trackAnswerProgress('math', false, 0);
           showFeedback(t('mathRetry'), 'warn');
           speakText(t('mathRetry'), { clipKey: 'math_retry' });
         }
@@ -2887,6 +3031,9 @@
           if (sciStep === steps.length) {
             state.stars += 2;
             state.scienceDone += 1;
+            if (!Array.isArray(state.completedScience)) state.completedScience = [];
+            if (!state.completedScience.includes(sciSub)) state.completedScience.push(sciSub);
+            trackAnswerProgress('science', true, 2);
             recordWin();
             playTone('bigwin');
             launchConfetti(65);
@@ -2902,6 +3049,7 @@
           btn.classList.add('anim-wiggle');
           setTimeout(() => btn.classList.remove('anim-wiggle'), 450);
           playTone('wrong');
+          trackAnswerProgress('science', false, 0);
           showFeedback(t('sciPlantWrong'), 'warn');
           speakText(t('sciPlantWrong'), { clipKey: 'sci_wrong' });
         }
@@ -3075,7 +3223,10 @@
             if (!state.completedStories.includes(storyObj.id)) {
               state.completedStories.push(storyObj.id);
             }
+            trackAnswerProgress('story', true, 3);
             recordWin();
+          } else {
+            trackAnswerProgress('story', true, 0);
           }
           if (state.lang === 'hi' || state.onlyRealVoice) {
             await playAudioSequence([{ clip: `${clipBase}_good`, pauseAfterMs: 300 }], { force: true });
@@ -3311,6 +3462,7 @@
           b.className = 'l-opt-btn tap-btn min-h-[82px] rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white text-4xl font-extrabold flex items-center justify-center';
           state.stars += 1;
           state.gamesWon += 1;
+          trackAnswerProgress('letters', true, 1, state.lang === 'hi' ? { letterHi: q.target.char } : { letterEn: q.target.char });
           recordWin();
           playTone('success');
           launchConfetti(45);
@@ -3322,6 +3474,7 @@
           setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-400'), 450);
           playTone('wrong');
           resetCombo();
+          trackAnswerProgress('letters', false, 0, state.lang === 'hi' ? { letterHi: q.target.char } : { letterEn: q.target.char });
           showFeedback(t('lettersRetry'), 'warn');
           speakText(t('lettersRetry'), { clipKey: 'letters_retry' });
         }
@@ -3455,6 +3608,7 @@
           b.className = 'shape-opt tap-btn p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-500/20 flex flex-col items-center justify-center gap-2 min-h-[120px]';
           state.stars += 1;
           state.gamesWon += 1;
+          trackAnswerProgress('shapes', true, 1);
           recordWin();
           playTone('success');
           launchConfetti(45);
@@ -3466,6 +3620,7 @@
           setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-400'), 450);
           playTone('wrong');
           resetCombo();
+          trackAnswerProgress('shapes', false, 0);
           showFeedback(t('shapesRetry'), 'warn');
           speakText(t('shapesRetry'), { clipKey: 'shapes_retry' });
         }
@@ -3571,6 +3726,7 @@
             if (memoryMatched === totalPairs) {
               state.stars += 3;
               state.gamesWon += 1;
+              trackAnswerProgress('memory', true, 3);
               recordWin();
               playTone('bigwin');
               launchConfetti(70);
@@ -4141,6 +4297,7 @@
           b.className = 'a-opt-btn tap-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white flex flex-col items-center justify-center gap-1 min-h-[110px]';
           state.stars += 1;
           state.gamesWon += 1;
+          trackAnswerProgress('animals', true, 1);
           recordWin();
           playAnimalSynth(q.target.id);
           playTone('success');
@@ -4153,6 +4310,7 @@
           setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-400'), 450);
           playTone('wrong');
           resetCombo();
+          trackAnswerProgress('animals', false, 0);
           showFeedback(t('animalsRetry'), 'warn');
           speakText(t('animalsRetry'), { clipKey: 'animals_retry' });
         }
@@ -4257,6 +4415,7 @@
           b.className = 'odd-opt tap-btn min-h-[122px] p-3 rounded-3xl border-2 border-emerald-500 bg-emerald-500/20 flex flex-col items-center justify-center gap-1 scale-105';
           state.stars += 1;
           state.gamesWon += 1;
+          trackAnswerProgress('odd', true, 1);
           recordWin();
           playTone('success');
           launchConfetti(45);
@@ -4270,6 +4429,7 @@
           setTimeout(() => b.classList.remove('anim-wiggle', 'border-rose-400'), 450);
           playTone('wrong');
           resetCombo();
+          trackAnswerProgress('odd', false, 0);
           showFeedback(t('shapesRetry'), 'warn');
           speakText(t('shapesRetry'), { clipKey: 'shapes_retry', mood: 'master_retry' });
         }
@@ -4437,7 +4597,140 @@
     const refreshLiveBtn = document.getElementById('refreshLiveStatsBtn');
     if (refreshLiveBtn) refreshLiveBtn.addEventListener('click', () => { playTone('tap'); loadLiveStats(); });
 
+    function refreshParentReportCard() {
+      const hi = state.lang === 'hi';
+      const td = ensureTodayProgress();
+      td.playSeconds = Math.max(td.playSeconds || 0, elapsedSecs);
+      const repAv = document.getElementById('reportAvatar');
+      const repNm = document.getElementById('reportChildName');
+      const repMeta = document.getElementById('reportChildMeta');
+      if (repAv) repAv.textContent = state.childAvatar || '🦁';
+      if (repNm) repNm.textContent = state.childName || (hi ? 'नन्हा दोस्त' : 'Little Friend');
+      if (repMeta) repMeta.textContent = hi
+        ? `उम्र: ${state.ageGroup} साल • ⭐ ${state.stars} तारे`
+        : `Age: ${state.ageGroup} yrs • ⭐ ${state.stars} stars`;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('reportTodayTitle', hi ? '📊 आज का सारांश' : '📊 Today’s Summary');
+      setTxt('repTodayStarsLbl', hi ? 'आज जीते तारे' : 'Stars Today');
+      setTxt('repTodayQLbl', hi ? 'आज के सवाल' : 'Questions Today');
+      setTxt('repTodayAccLbl', hi ? 'सही सटीकता' : 'Accuracy');
+      setTxt('repTodayTimeLbl', hi ? 'खेलने का समय' : 'Play Time');
+      setTxt('rep7DayTitle', hi ? '📅 पिछले 7 दिन की मेहनत' : '📅 Last 7 Days');
+      setTxt('repMasteryTitle', hi ? '🎯 विषय और अक्षर की पकड़' : '🎯 Subject & Letter Mastery');
+      setTxt('shareReportLbl', hi ? 'आज की सफलता WhatsApp पर शेयर करें' : 'Share Today’s Progress on WhatsApp');
+
+      const acc = td.questions > 0 ? Math.round((td.correct / td.questions) * 100) : 0;
+      const mins = Math.max(0, Math.round((td.playSeconds || 0) / 60));
+      setTxt('repTodayStars', `${td.stars} ⭐`);
+      setTxt('repTodayQ', String(td.questions));
+      setTxt('repTodayAcc', td.questions > 0 ? `${acc}%` : '--%');
+      setTxt('repTodayTime', `${mins} ${hi ? 'मि.' : 'm'}`);
+
+      // 7-day bar chart
+      const chartEl = document.getElementById('report7DayChart');
+      if (chartEl) {
+        const dayNamesHi = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+        const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const days = [];
+        let weekStars = 0;
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const info = progressData.daily[key] || { stars: 0, playSeconds: 0 };
+          weekStars += (info.stars || 0);
+          days.push({
+            label: (hi ? dayNamesHi : dayNamesEn)[d.getDay()],
+            stars: info.stars || 0,
+            isToday: i === 0
+          });
+        }
+        setTxt('rep7DayTotal', `${weekStars} ⭐`);
+        const maxStars = Math.max(5, ...days.map(x => x.stars));
+        chartEl.innerHTML = days.map(d => {
+          const hPct = d.stars > 0 ? Math.max(18, Math.round((d.stars / maxStars) * 100)) : 8;
+          const barCls = d.stars > 0
+            ? (d.isToday ? 'bg-gradient-to-t from-amber-500 to-yellow-300' : 'bg-gradient-to-t from-sky-500 to-cyan-300')
+            : 'bg-slate-200';
+          return `
+            <div class="flex flex-col items-center justify-end h-full gap-1">
+              <span class="text-[10px] font-extrabold tabular-nums text-slate-600">${d.stars > 0 ? d.stars : ''}</span>
+              <div class="w-full max-w-[26px] rounded-t-lg ${barCls} transition-all" style="height:${hPct}%"></div>
+              <span class="text-[10px] font-bold ${d.isToday ? 'text-amber-800' : 'text-slate-500'}">${d.label}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Subject & Letter Mastery
+      const mEl = document.getElementById('reportMasteryBox');
+      if (mEl) {
+        const lMap = hi ? progressData.lettersHi : progressData.lettersEn;
+        const mastered = [];
+        const practice = [];
+        Object.entries(lMap || {}).forEach(([ch, st]) => {
+          if ((st.right || 0) >= 2 && (st.right || 0) >= (st.wrong || 0)) mastered.push(ch);
+          else if ((st.wrong || 0) > (st.right || 0)) practice.push(ch);
+        });
+        const modNames = [
+          ['math', hi ? '🔢 गणित' : '🔢 Math'],
+          ['letters', hi ? '🔤 अक्षर' : '🔤 Letters'],
+          ['shapes', hi ? '🎨 रंग/आकार' : '🎨 Shapes'],
+          ['animals', hi ? '🦁 जानवर' : '🦁 Animals'],
+          ['odd', hi ? '🧩 पहेली' : '🧩 Odd One Out'],
+          ['memory', hi ? '🧠 मेमोरी' : '🧠 Memory']
+        ];
+        const modPills = modNames.map(([k, lbl]) => {
+          const st = progressData.modules[k] || { right: 0, wrong: 0 };
+          const tot = (st.right || 0) + (st.wrong || 0);
+          const pct = tot > 0 ? Math.round((st.right / tot) * 100) : null;
+          const cls = pct === null ? 'bg-white border-slate-200 text-slate-500' : pct >= 70 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900';
+          return `<span class="px-2 py-1 rounded-xl border ${cls} font-bold">${lbl}: ${pct !== null ? pct + '%' : (hi ? 'बाकी' : 'New')}</span>`;
+        }).join('');
+        const sciCount = Array.isArray(state.completedScience) ? state.completedScience.length : 0;
+        mEl.innerHTML = `
+          <div class="flex flex-wrap gap-1.5">${modPills}</div>
+          <div class="pt-1 flex flex-wrap gap-2 text-[11px] font-bold">
+            <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-900">✅ ${hi ? 'पक्के अक्षर' : 'Mastered'}: ${mastered.length ? mastered.join(' ') : (hi ? 'अभ्यास जारी' : 'In progress')}</span>
+            ${practice.length ? `<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900">🟡 ${hi ? 'दोहराएँ' : 'Practice'}: ${practice.join(' ')}</span>` : ''}
+          </div>
+          <div class="pt-0.5 flex flex-wrap gap-2 text-[11px] font-bold text-slate-700">
+            <span>📖 ${hi ? 'कहानियाँ' : 'Stories'}: ${state.completedStories.length} / ${STORIES.length}</span>
+            <span>🌱 ${hi ? 'विज्ञान प्रयोग' : 'Science'}: ${sciCount} / 2</span>
+          </div>
+        `;
+      }
+    }
+
+    const editProfBtn = document.getElementById('reportEditProfileBtn');
+    if (editProfBtn) editProfBtn.addEventListener('click', () => {
+      document.getElementById('parentModal').classList.add('hidden');
+      openOnboarding();
+    });
+
+    const shareRepBtn = document.getElementById('shareReportBtn');
+    if (shareRepBtn) shareRepBtn.addEventListener('click', async () => {
+      playTone('pop');
+      const hi = state.lang === 'hi';
+      const td = ensureTodayProgress();
+      const acc = td.questions > 0 ? Math.round((td.correct / td.questions) * 100) : 100;
+      const msg = hi
+        ? `🦉 नन्हा गुरु रिपोर्ट: आज मेरे बच्चे ने ${td.stars} ⭐ तारे जीते और ${acc}% सही जवाब दिए! आप भी अपने बच्चों के लिए 100% सुरक्षित व विज्ञापन-मुक्त हिंदी लर्निंग गेम आज़माएँ: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`
+        : `🦉 Nanha Guru Report: My child earned ${td.stars} ⭐ stars today with ${acc}% accuracy! Try this 100% ad-free bilingual kids learning game: https://mayaramtadole010-eng.github.io/nanha-guru-kids-game/`;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Nanha Guru', text: msg }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(msg);
+        showFeedback(hi ? '📋 रिपोर्ट कॉपी हो गई! अब WhatsApp पर पेस्ट करके भेजें।' : '📋 Progress copied! Paste on WhatsApp to share.', 'good');
+      } catch (_) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      }
+    });
+
     function refreshParentDash() {
+      refreshParentReportCard();
       document.getElementById('statMath').textContent = state.mathSolved;
       document.getElementById('statScience').textContent = state.scienceDone;
       document.getElementById('statStory').textContent = state.storiesDone;
